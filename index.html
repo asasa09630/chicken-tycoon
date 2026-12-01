@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雞排攤大亨</title>
+<style>
+@property --a{syntax:'<color>';inherits:true;initial-value:#f6e7cc}
+@property --b{syntax:'<color>';inherits:true;initial-value:#e6cfa6}
+@property --c{syntax:'<color>';inherits:true;initial-value:#c8a577}
+@property --d{syntax:'<color>';inherits:true;initial-value:#a98253}
+:root{--bg:#eef1f4;--panel:#fff;--ink:#17202b;--mute:#5d6b7a;--line:#d5dce3;--red:#c9302c;--gold:#f2a81d;--on-red:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a2b;--panel:#18263c;--ink:#f1ede4;--mute:#9db0c6;--line:#2a3b55;--red:#e0453f}}
+:root[data-theme="dark"]{--bg:#101a2b;--panel:#18263c;--ink:#f1ede4;--mute:#9db0c6;--line:#2a3b55;--red:#e0453f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:16px;display:grid;gap:16px}
+@media(min-width:720px){main{grid-template-columns:1fr 1fr;align-items:start}header{grid-column:1/-1}}
+h1{margin:0;font-size:22px;letter-spacing:.04em}
+.stats{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+#money{font-size:40px;font-weight:700;line-height:1.1;margin-top:4px}
+.stage{background:var(--panel);border:2px solid var(--red);border-radius:16px;padding:12px;text-align:center}
+.hint{margin:10px 0 0;color:var(--mute);font-size:14px}
+.fryer{--sz:clamp(64px,22vw,92px);position:relative;aspect-ratio:4/3;border-radius:14px;border:8px solid #98a2ad;box-shadow:inset 0 6px 18px rgba(0,0,0,.35);background:radial-gradient(circle at 30% 25%,#f7c75a,#d9901f 60%,#b8680f);overflow:hidden;user-select:none;-webkit-user-select:none}
+.fryer::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,240,190,.55) 0 3px,transparent 4px) 0 0/46px 46px,radial-gradient(circle,rgba(255,240,190,.4) 0 2px,transparent 3px) 20px 26px/38px 38px;animation:bub 6s linear infinite}
+@keyframes bub{to{background-position:0 -46px,20px -12px}}
+.cut{--a:#f6e7cc;--b:#e6cfa6;--c:#c8a577;--d:#a98253;position:absolute;width:var(--sz);height:calc(var(--sz)*.87);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transition:--a 1s,--b 1s,--c 1s,--d 1s;animation:drop .35s ease-out}
+.cut.s0{--a:#f6e7cc;--b:#e6cfa6;--c:#c8a577;--d:#a98253}
+.cut.s1{--a:#f2c46c;--b:#dc9c40;--c:#b8742a;--d:#8f541c}
+.cut.s2{--a:#ffd45a;--b:#f0a826;--c:#c97a14;--d:#8e4f0c}
+.cut.out{opacity:0;transform:scale(.7);transition:opacity .3s,transform .3s;pointer-events:none}
+.cut svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.tag{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font-size:12px;line-height:1;padding:3px 7px;border-radius:9px;background:rgba(0,0,0,.7);color:#fff;white-space:nowrap}
+@keyframes drop{from{transform:scale(1.5);opacity:0}to{transform:none;opacity:1}}
+.cut:focus-visible,.up:focus-visible,#reset:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.col{display:grid;gap:16px}
+.list{display:grid;gap:8px}
+.up{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;touch-action:manipulation}
+.up .n{font-weight:700}.up .d{grid-column:1;color:var(--mute);font-size:13px}
+.up .c{grid-row:1/3;grid-column:2;align-self:center;font-weight:700;color:var(--red)}
+.up .o{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
+.up.no{opacity:.5;cursor:not-allowed}
+.up.no .c{color:var(--mute)}
+.at{font-weight:700;margin-top:4px}
+.ac{padding:8px 12px;border:1px dashed var(--line);border-radius:10px;opacity:.55}
+.ac .d{display:block;font-size:13px;color:var(--mute)}
+.ac.got{opacity:1;border-style:solid;border-color:var(--gold)}
+.ac.got .n::before{content:"\2713 ";color:var(--gold)}
+.pop{position:fixed;pointer-events:none;font-weight:700;font-size:20px;color:#ffd45a;text-shadow:0 1px 2px rgba(0,0,0,.6);animation:up .8s ease-out forwards;z-index:5}
+.pop.bad{color:#ff6a5f}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop,.cut,.fryer::before{animation:none}.cut{transition:none}}
+footer{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:13px;gap:12px}
+#reset{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+#msg{min-height:1.5em;color:var(--gold);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>雞排攤大亨</h1>
+<div id="money">0</div>
+<div class="stats"><span>每秒 <b id="cps">0</b> 元</span><span>每塊熟雞排 <b id="cpc">8</b> 元</span></div>
+<div id="msg"></div>
+</header>
+<section class="stage">
+<div class="fryer" id="fryer" aria-label="油炸爐"></div>
+<p class="hint">雞排要炸到金黃才能撈：生的會扣錢，半熟只拿一半，剛好熟才拿全額。</p>
+</section>
+<div class="col"><section class="list" id="ou" aria-label="一次性升級"></section><section class="list" id="list" aria-label="升級項目"></section><section class="list" id="ach" aria-label="成就"></section></div>
+<footer><span>進度會自動存在這個瀏覽器</span><button id="reset">重新開始</button></footer>
+</main>
+<script>
+const VALUE=8,PEN=1,MAX=5;
+const UP=[
+ {id:'w',name:'工讀生',desc:'每秒 +1 元',cps:1,base:15},
+ {id:'f',name:'第二口炸鍋',desc:'每秒 +5 元',cps:5,base:100},
+ {id:'s',name:'鹹酥雞攤位',desc:'每秒 +25 元',cps:25,base:900},
+ {id:'n',name:'夜市分店',desc:'每秒 +130 元',cps:130,base:7000},
+ {id:'c',name:'連鎖加盟',desc:'每秒 +800 元',cps:800,base:55000},
+ {id:'m',name:'美食街櫃位',desc:'每秒 +5,000 元',cps:5000,base:420000},
+ {id:'g',name:'海外分店',desc:'每秒 +32,000 元',cps:32000,base:3500000}
+];
+const OU=[
+ {id:'p',name:'秘方胡椒粉',desc:'雞排收入 x2（只能買一次）',cost:500,t:'c',x:2},
+ {id:'o',name:'超大炸鍋',desc:'自動收入 x1.5（只能買一次）',cost:8000,t:'a',x:1.5},
+ {id:'l',name:'招牌紅燈籠',desc:'雞排收入 x3（只能買一次）',cost:60000,t:'c',x:3},
+ {id:'v',name:'外送平台上架',desc:'自動收入 x2（只能買一次）',cost:400000,t:'a',x:2}
+];
+const AC=[
+ {id:'a1',name:'開張大吉',desc:'撈起 10 塊雞排',ok:()=>S.clk>=10},
+ {id:'a2',name:'手速驚人',desc:'撈起 500 塊雞排',ok:()=>S.clk>=500},
+ {id:'a3',name:'小有收入',desc:'累積賺到 1,000 元',ok:()=>S.tot>=1e3},
+ {id:'a4',name:'一萬元戶',desc:'累積賺到 1 萬元',ok:()=>S.tot>=1e4},
+ {id:'a5',name:'百萬攤主',desc:'累積賺到 100 萬元',ok:()=>S.tot>=1e6},
+ {id:'a6',name:'億萬富翁',desc:'累積賺到 1 億元',ok:()=>S.tot>=1e8},
+ {id:'a7',name:'人手充足',desc:'僱用 10 位工讀生',ok:()=>S.own.w>=10},
+ {id:'a8',name:'夜市霸主',desc:'擁有 5 家夜市分店',ok:()=>S.own.n>=5},
+ {id:'a9',name:'秘方收藏家',desc:'買齊所有一次性升級',ok:()=>S.up.length>=OU.length}
+];
+const KEY='chicken-tycoon-v1';
+const NEW=()=>({m:0,cl:0,own:{},up:[],ach:[],tot:0,clk:0,t:Date.now()});let S=NEW();
+UP.forEach(u=>S.own[u.id]=0);
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S={...S,...p,own:{...S.own,...(p.own||{})}}}}catch(e){}
+const $=id=>document.getElementById(id);
+const fmt=n=>{n=Math.floor(n);if(n>=1e8)return (n/1e8).toFixed(2)+' 億';if(n>=1e4)return (n/1e4).toFixed(1)+' 萬';return String(n)};
+const clickCost=()=>Math.ceil(25*Math.pow(1.7,S.cl));
+const cost=u=>Math.ceil(u.base*Math.pow(1.15,S.own[u.id]));
+const mult=t=>OU.filter(o=>o.t===t&&S.up.includes(o.id)).reduce((a,o)=>a*o.x,1)*(1+0.05*S.ach.length);
+const cps=()=>UP.reduce((a,u)=>a+u.cps*S.own[u.id],0)*mult('a');
+const cpc=()=>(1+S.cl)*mult('c');
+const rows={};
+function mk(key,name,desc,parent){
+ const b=document.createElement('button');b.className='up';
+ b.innerHTML='<span class="n"></span><span class="c"></span><span class="d"></span>';
+ b.querySelector('.n').textContent=name;b.querySelector('.d').textContent=desc;
+ $(parent||'list').appendChild(b);rows[key]=b;return b;
+}
+const cb=mk('click','加大雞排','每塊雞排價值 +'+VALUE+' 元');
+cb.onclick=()=>{const c=clickCost();if(S.m>=c){S.m-=c;S.cl++;draw();}};
+UP.forEach(u=>{const b=mk(u.id,u.name,u.desc);b.onclick=()=>{const c=cost(u);if(S.m>=c){S.m-=c;S.own[u.id]++;draw();}}});
+OU.forEach(o=>{const b=mk('o'+o.id,o.name,o.desc,'ou');b.onclick=()=>{if(!S.up.includes(o.id)&&S.m>=o.cost){S.m-=o.cost;S.up.push(o.id);draw()}}});
+$('ach').innerHTML='<div class="at">成就（每個讓全部收入 +5%）</div>';
+AC.forEach(a=>{const d=document.createElement('div');d.className='ac';d.innerHTML='<span class="n"></span><span class="d"></span>';d.querySelector('.n').textContent=a.name;d.querySelector('.d').textContent=a.desc;$('ach').appendChild(d);a.el=d});
+function chk(){AC.forEach(a=>{if(!S.ach.includes(a.id)&&a.ok()){S.ach.push(a.id);$('msg').textContent='解鎖成就：'+a.name+'，全部收入 +5%'}})}
+function draw(){chk();
+ $('money').textContent=fmt(S.m)+' 元';$('cps').textContent=fmt(cps());$('cpc').textContent=fmt(cpc()*VALUE);
+ const set=(k,c,o)=>{const b=rows[k];b.querySelector('.c').textContent=fmt(c)+' 元';
+  let s=b.querySelector('.o');if(o!==null){if(!s){s=document.createElement('span');s.className='o';b.querySelector('.n').appendChild(s)}s.textContent='x'+o}
+  b.classList.toggle('no',S.m<c)};
+ set('click',clickCost(),S.cl);
+ UP.forEach(u=>set(u.id,cost(u),S.own[u.id]));
+ OU.forEach(o=>{rows['o'+o.id].style.display=S.up.includes(o.id)?'none':'';set('o'+o.id,o.cost,null)});
+ AC.forEach(a=>a.el.classList.toggle('got',S.ach.includes(a.id)));
+}
+/* ---------- 油炸爐 ---------- */
+let cuts=[],uid=0,nextSpawn=0;
+const NAMES=['生的','半熟','剛好熟'],TAGS=['生','半熟','剛好'];
+function cutSVG(i){
+ const r=(a,b)=>a+Math.random()*(b-a);
+ let sp='';
+ for(let k=0;k<30;k++){
+  const ang=r(0,6.283),d=Math.sqrt(Math.random()),x=60+Math.cos(ang)*d*42,y=48+Math.sin(ang)*d*30,rad=r(1.2,3.6),light=k%3!==0;
+  sp+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rad.toFixed(1)+'" style="fill:var('+(light?'--a':'--c')+')" opacity="'+(light?.6:.45)+'"/>';
+ }
+ const P='M18 38C14 20 34 8 60 9C86 8 108 18 106 40C112 58 102 82 78 88C56 94 30 90 20 74C10 62 14 48 18 38Z';
+ return '<svg viewBox="0 0 120 104" aria-hidden="true"><defs>'
+  +'<radialGradient id="g'+i+'" cx=".38" cy=".3" r=".8"><stop offset="0" style="stop-color:var(--a)"/><stop offset=".55" style="stop-color:var(--b)"/><stop offset="1" style="stop-color:var(--c)"/></radialGradient>'
+  +'<filter id="f'+i+'" x="-10%" y="-10%" width="120%" height="125%"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="'+i+'" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter></defs>'
+  +'<g filter="url(#f'+i+')"><path d="'+P+'" transform="translate(0,9)" style="fill:var(--d)"/>'
+  +'<path d="'+P+'" fill="url(#g'+i+')" style="stroke:var(--c)" stroke-width="1.5"/>'+sp
+  +'<ellipse cx="44" cy="27" rx="16" ry="5" fill="#fff" opacity=".4" transform="rotate(-14 44 27)"/>'
+  +'<ellipse cx="82" cy="66" rx="9" ry="3" fill="#fff" opacity=".28" transform="rotate(-20 82 66)"/></g></svg>';
+}
+function pop(text,x,y,bad){
+ const p=document.createElement('div');p.className='pop'+(bad?' bad':'');p.textContent=text;
+ p.style.left=(x-14)+'px';p.style.top=(y-24)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),800);
+}
+function kill(o){o.dead=true;o.el.classList.add('out');setTimeout(()=>o.el.remove(),320);}
+function spawn(){
+ const f=$('fryer'),W=f.clientWidth,H=f.clientHeight;if(!W)return;
+ const i=++uid,b=document.createElement('button');
+ b.className='cut s0';b.innerHTML=cutSVG(i)+'<span class="tag"></span>';
+ f.appendChild(b);
+ const sz=b.offsetWidth,h=sz*.87;
+ let fx,fy,px,py,ok=false;
+ for(let t=0;t<15&&!ok;t++){
+  fx=Math.random();fy=Math.random();px=fx*(W-sz);py=fy*(H-h);
+  ok=cuts.every(c=>Math.hypot(c.px-px,c.py-py)>sz*.95);
+ }
+ if(!ok){b.remove();return;}
+ b.style.left='calc((100% - var(--sz)) * '+fx+')';
+ b.style.top='calc((100% - var(--sz) * .87) * '+fy+')';
+ const o={el:b,t:performance.now(),k:.85+Math.random()*.3,st:-1,px,py,dead:false};
+ b.addEventListener('click',e=>pick(o,e));
+ cuts.push(o);fryTick();
+}
+function stageOf(o){const a=(performance.now()-o.t)*o.k;return a<4000?0:a<8000?1:a<14000?2:3}
+function fryTick(){
+ cuts.forEach(o=>{if(o.dead)return;const st=stageOf(o);
+  if(st===3){kill(o);return}
+  if(st!==o.st){o.st=st;o.el.className='cut s'+st;o.el.querySelector('.tag').textContent=TAGS[st];o.el.setAttribute('aria-label',NAMES[st]+'雞排，點擊撈起')}
+ });
+ cuts=cuts.filter(o=>!o.dead);
+ const n=performance.now();
+ if(cuts.length<MAX&&n>nextSpawn){nextSpawn=n+700+Math.random()*1100;spawn()}
+}
+function pick(o,e){
+ if(o.dead||!e.isTrusted)return;
+ const v=cpc()*VALUE,x=e.clientX||0,y=e.clientY||0;
+ if(o.st===0){const loss=Math.min(S.m,v*PEN);S.m-=loss;pop('-'+fmt(loss),x,y,true)}
+ else{const g=v*(o.st===1?.5:1);S.m+=g;S.tot+=g;S.clk++;pop('+'+fmt(g),x,y,false)}
+ kill(o);cuts=cuts.filter(c=>c!==o);draw();
+}
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const away=Math.min((Date.now()-S.t)/1000,8*3600);
+if(away>60&&cps()>0){const g=cps()*away*0.5;S.m+=g;S.tot+=g;$('msg').textContent='你不在的時候，攤子賺了 '+fmt(g)+' 元（以一半效率計算）';}
+let last=performance.now();
+setInterval(()=>{const n=performance.now(),dt=Math.min((n-last)/1000,1);last=n;const g=cps()*dt;S.m+=g;S.tot+=g;fryTick();draw()},100);
+setInterval(save,5000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+$('reset').onclick=()=>{if(confirm('確定要清除進度重新開始嗎？')){try{localStorage.removeItem(KEY)}catch(e){}S=NEW();UP.forEach(u=>S.own[u.id]=0);$('msg').textContent='';draw()}};
+draw();
+</script>
+</body>
+</html>
