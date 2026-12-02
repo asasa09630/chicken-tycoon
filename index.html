@@ -114,6 +114,13 @@ dialog#credits::backdrop{background:rgba(0,0,0,.55)}
 dialog#credits h2{margin:0 0 8px}dialog#credits h3{margin:14px 0 4px;font-size:15px}
 dialog#credits p,dialog#credits li{font-size:13.5px;color:var(--mute);margin:2px 0}
 dialog#credits a{color:var(--red)}
+dialog#gsel{max-width:480px;width:calc(100% - 28px);border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:18px;text-align:center}
+dialog#gsel::backdrop{background:rgba(0,0,0,.55)}
+dialog#gsel h2{margin:0 0 4px}dialog#gsel p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gopt{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 6px;cursor:pointer;display:grid;gap:6px;justify-items:center}
+.gopt:hover{border-color:var(--gold)}
+.gopt img{height:min(220px,40svh);width:auto;max-width:100%;object-fit:contain}
 </style>
 </head>
 <body>
@@ -137,9 +144,10 @@ dialog#credits a{color:var(--red)}
 <h2>一次性升級</h2><div class="list" id="l-ou"></div>
 </section>
 <section class="sec tab" id="t-home" hidden><div class="scene" id="scene"></div><p class="bonusline" id="hbonus"></p>
+<h2>角色</h2><div class="list" id="h-char"></div>
 <h2>攤位</h2><div class="list" id="h-house"></div>
 <h2>裝飾品<small>擁有就有加成，會自動擺在家園裡</small></h2><div class="list" id="h-decor"></div>
-<h2>外觀<small>擁有就有加成，穿上去只是好看</small></h2><div id="h-outfit"></div></section>
+<h2>外觀<small>擁有就有加成，穿上的會以小圖示顯示在家園畫面左側</small></h2><div id="h-outfit"></div></section>
 <section class="sec tab" id="t-work" hidden><h2>材料<small>撈到「剛好熟」的雞排有機會掉落，連擊越高機率越高</small></h2><div class="mats" id="wmats"></div><h2>合成<small>稀有以上的物品要用材料合成</small></h2><div class="list" id="w-craft"></div><p class="bonusline" id="cnote"></p><h2>升星<small>每顆星讓該物品加成多 40%，最多 5 星</small></h2><div class="list" id="w-star"></div><p class="bonusline" id="snote"></p></section>
 <section class="sec tab" id="t-col" hidden><h2>炸物圖鑑<small id="foodnote"></small></h2><div class="cards" id="c-food"></div><h2>調味粉<small id="flavnote"></small></h2><div class="cards" id="c-flav"></div></section>
 <section class="sec tab" id="t-quest" hidden><h2>每日簽到<small id="cinote"></small></h2><div class="ci" id="ci"></div><div id="cibtn"></div><p class="bonusline" id="cims"></p><h2>任務<small>完成後按「領取」，只能領一次</small></h2><div class="list" id="q-list"></div></section>
@@ -153,8 +161,10 @@ dialog#credits a{color:var(--red)}
 <h3>音效</h3><ul>
 <li>Interface Sounds、UI Audio：Kenney（kenney.nl），CC0。已轉檔為 MP3。</li>
 <li>Fried Chicken：Ultra-Edward，CC0（<a href="https://freesound.org/people/ultra-edward/sounds/803670/" target="_blank" rel="noopener">Freesound</a>）。已轉檔並縮小檔案。</li></ul>
+<h3>角色圖</h3><ul><li>男生、女生角色：以作者本人照片用 Claude 改繪成 Q 版，已去背並移除鞋子上的商標。</li></ul>
 <h3>背景圖</h3><ul><li>Background Pack 1、2、3、Shrine Pack、Old Pack：Noraneko Games（<a href="https://noranekogames.itch.io/yumebackground" target="_blank" rel="noopener">itch.io</a>）。已縮小尺寸並轉為 WebP，內容未改動。</li></ul>
 <p style="margin-top:12px"><button class="btn" id="ccl">關閉</button></p></dialog>
+<dialog id="gsel" aria-labelledby="gselh"><h2 id="gselh">選擇角色</h2><p>之後可以在「家園」隨時切換，存檔和加成都不受影響</p><div class="gopts"><button class="gopt" data-g="m"><img src="images/char/m.webp" alt="">男生</button><button class="gopt" data-g="f"><img src="images/char/f.webp" alt="">女生</button></div></dialog>
 <footer><span>進度自動存在這個瀏覽器　快捷鍵：F 炸爐　U 升級　H 家園　W 工坊　C 收藏　Q 任務　A 成就</span><span><button id="fcredit" class="btn" style="margin-right:8px">致謝</button><button id="reset">重新開始</button></span></footer>
 </main>
 <script>
@@ -275,7 +285,7 @@ const AC=[
 const KEY='chicken-tycoon-v2';
 const NEW=()=>{const o={};STAFF.forEach(u=>o[u.id]=0);
  return {m:0,tot:0,clk:0,pf:0,cl:0,cap:0,spd:0,cmb:0,own:o,up:[],ach:[],bs:0,
-  home:0,items:[],worn:{hat:'',apron:'',shoes:'',acc:''},foods:[],flav:[],qc:[],ci:{n:0,last:'',total:0},mats:{w:0,c:0,i:0,f:0,k:0},stars:{},pd:0,pk:0,ver:3,t:Date.now()}};
+  home:0,items:[],worn:{hat:'',apron:'',shoes:'',acc:''},foods:[],flav:[],qc:[],ci:{n:0,last:'',total:0},mats:{w:0,c:0,i:0,f:0,k:0},stars:{},pd:0,pk:0,g:'',ver:3,t:Date.now()}};
 let S=NEW(),mig=false;
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);mig=!p.ver;
  S={...S,...p,own:{...S.own,...(p.own||{})},worn:{...S.worn,...(p.worn||{})},ci:{...S.ci,...(p.ci||{})},mats:{...S.mats,...(p.mats||{})},stars:{...(p.stars||{})}}}}catch(e){}
@@ -455,17 +465,16 @@ function houseSVG(st){
  }
  return g;
 }
+/* 角色圖：images/char/m.webp、f.webp（由 characters/make_chars.py 產生，原圖 175x480、207x480） */
+const CHAR={m:{w:73,h:200,name:'男生'},f:{w:86,h:200,name:'女生'}};
+const gKey=()=>S.g==='f'?'f':'m';
 function avatarSVG(){
- const w=S.worn,ap=OUTFIT.find(o=>o.id===w.apron),sh=OUTFIT.find(o=>o.id===w.shoes),hat=OUTFIT.find(o=>o.id===w.hat),ac=OUTFIT.find(o=>o.id===w.acc);
- let g='<g transform="translate(150,302) scale(1.35)">';
- g+='<rect x="-9" y="-26" width="7" height="24" fill="#3b3b3b"/><rect x="2" y="-26" width="7" height="24" fill="#3b3b3b"/>';
- g+='<rect x="-12" y="-5" width="11" height="6" rx="2" fill="'+(sh?sh.color:'#6a6a6a')+'"/><rect x="1" y="-5" width="11" height="6" rx="2" fill="'+(sh?sh.color:'#6a6a6a')+'"/>';
- g+='<rect x="-18" y="-62" width="6" height="28" rx="3" fill="#e8e8e8"/><rect x="12" y="-62" width="6" height="28" rx="3" fill="#e8e8e8"/>';
- g+='<rect x="-13" y="-64" width="26" height="40" rx="6" fill="#e8e8e8"/><rect x="-10" y="-56" width="20" height="34" rx="3" fill="'+(ap?ap.color:'#f9f9f9')+'" stroke="#bbb" stroke-width=".6"/>';
- g+='<circle cx="0" cy="-76" r="13" fill="#f2c9a0"/><circle cx="-4.5" cy="-77" r="1.4" fill="#333"/><circle cx="4.5" cy="-77" r="1.4" fill="#333"/><path d="M-4 -71 Q0 -68 4 -71" stroke="#a33" stroke-width="1.4" fill="none"/>';
- if(hat)g+='<text x="0" y="-84" font-size="26" text-anchor="middle" '+EMO+'>'+hat.e+'</text>';
- if(ac)g+='<text x="'+ac.ax+'" y="'+ac.ay+'" font-size="'+ac.as+'" text-anchor="middle" '+EMO+'>'+ac.e+'</text>';
- return g+'</g>';
+ const g=gKey(),A=CHAR[g];
+ let s='<image href="images/char/'+g+'.webp" x="'+(150-A.w/2)+'" y="'+(308-A.h)+'" width="'+A.w+'" height="'+A.h+'"/>';
+ // 穿戴中的外觀：以小圖示列在畫面左側，不疊在角色身上
+ SLOTS.map(([k])=>OUTFIT.find(o=>o.id===S.worn[k])).filter(Boolean).forEach((o,i)=>{const y=124+i*40;
+  s+='<circle cx="34" cy="'+y+'" r="17" fill="#fff" fill-opacity=".85" stroke="#e0a81c" stroke-width="2"/><text x="34" y="'+(y+7)+'" font-size="20" text-anchor="middle" '+EMO+'>'+o.e+'</text>'});
+ return s;
 }
 function sceneSVG(){
  let s='<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="我的雞排攤"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#fdf1d8"/></linearGradient></defs>';
@@ -473,8 +482,8 @@ function sceneSVG(){
  s+=houseSVG(S.home);
  s+='<path d="M0 36 Q320 70 640 36" stroke="#555" stroke-width="2" fill="none"/>';
  for(let i=0;i<=10;i++){const t=i/10,x=640*t,y=(1-t)*(1-t)*36+2*(1-t)*t*70+t*t*36;s+='<circle cx="'+x.toFixed(1)+'" cy="'+(y+3).toFixed(1)+'" r="4" fill="#ffe27a"/>'}
- DECOR.forEach(d=>{if(S.items.includes(d.id))s+='<text x="'+d.x+'" y="'+d.y+'" font-size="'+d.s+'" text-anchor="middle" '+EMO+'>'+d.e+'</text>'});
  s+=avatarSVG();
+ DECOR.forEach(d=>{if(S.items.includes(d.id))s+='<text x="'+d.x+'" y="'+d.y+'" font-size="'+d.s+'" text-anchor="middle" '+EMO+'>'+d.e+'</text>'});
  return s+'</svg>';
 }
 /* ---------- 物品列 ---------- */
@@ -494,6 +503,10 @@ const H={};
  const r=el('div','irow','<span class="ic">🏠</span><div class="tx"><b></b><small></small></div><div class="act"></div>');
  const btn=el('button','btn pri','');r.querySelector('.act').appendChild(btn);$('h-house').appendChild(r);
  H.house={row:r,btn};
+ const cr=el('div','irow','<span class="ic"></span><div class="tx"><b></b><small>切換角色只改變外觀，存檔和加成都不受影響</small></div><div class="act"></div>');
+ const cb=el('button','btn','');cr.querySelector('.act').appendChild(cb);$('h-char').appendChild(cr);
+ H.char={row:cr,btn:cb,g:''};
+ cb.onclick=()=>{S.g=gKey()==='f'?'m':'f';AU.sfx('wear');draw()};
  btn.onclick=()=>{const n=HOUSE[S.home+1];if(n&&S.m>=n.cost){S.m-=n.cost;S.home++;AU.sfx('craft');draw()}};
  DECOR.forEach(d=>{d.hr=mk(d,$('h-decor'));d.hr.btn.onclick=()=>{if(!owns(d)&&d.cost&&S.m>=d.cost){S.m-=d.cost;give(d);AU.sfx('buy');draw()}}});
  SLOTS.forEach(([k,label])=>{
@@ -517,8 +530,13 @@ function updHomeRow(it){
  else{r.btn.style.display='none';r.span.textContent=it.craft?'到工坊合成':howText(it)}
 }
 function updHome(){
- const sig=S.home+'|'+S.items.join(',')+'|'+JSON.stringify(S.worn);
+ const sig=S.home+'|'+S.items.join(',')+'|'+JSON.stringify(S.worn)+'|'+gKey();
  if(sig!==sceneSig){sceneSig=sig;$('scene').innerHTML=sceneSVG()}
+ const g=gKey();
+ if(H.char.g!==g){H.char.g=g;
+  H.char.row.querySelector('.ic').innerHTML='<img src="images/char/'+g+'.webp" alt="" style="height:44px;width:auto">';
+  H.char.row.querySelector('b').textContent='目前：'+CHAR[g].name;
+  H.char.btn.textContent='換成'+CHAR[g==='f'?'m':'f'].name}
  $('hbonus').innerHTML='家園加成 <b>+'+pctf(hm())+'</b>（房子 '+pctf(bHouse())+'、裝飾 '+pctf(bDecor())+'、外觀 '+pctf(bOutfit())+'、收藏 '+pctf(bColl())+'），全部收入乘上這個加成';
  const cur=HOUSE[S.home],nx=HOUSE[S.home+1];
  H.house.row.querySelector('b').textContent='目前：'+cur.name+(cur.bonus?'（+'+pctf(cur.bonus)+'）':'');
@@ -733,7 +751,7 @@ function show(k){
 Object.entries(TABS).forEach(([k,[,btn]])=>{$(btn).onclick=()=>show(k)});
 const KEYS={u:'shop',h:'home',w:'work',c:'col',q:'quest',a:'ach',f:'fry',escape:'fry'};
 addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||!e.key||$('credits').open)return;
+ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||!e.key||document.querySelector('dialog[open]'))return;
  const k=KEYS[e.key.toLowerCase()];
  if(k){e.preventDefault();show(k)}
 });
@@ -754,7 +772,13 @@ setInterval(()=>{
 },100);
 setInterval(save,5000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-$('reset').onclick=()=>{if(confirm('確定要清除進度重新開始嗎？')){try{localStorage.removeItem(KEY)}catch(e){}S=NEW();streak=0;sceneSig='';cuts.forEach(kill);cuts=[];nextSpawn=0;say('');draw()}};
+$('reset').onclick=()=>{if(confirm('確定要清除進度重新開始嗎？')){try{localStorage.removeItem(KEY)}catch(e){}S=NEW();streak=0;sceneSig='';cuts.forEach(kill);cuts=[];nextSpawn=0;say('');draw();if(!$('gsel').open)$('gsel').showModal()}};
+(function(){const d=$('gsel');
+ d.querySelectorAll('.gopt').forEach(b=>b.onclick=()=>{S.g=b.dataset.g;save();d.close();AU.sfx('wear');draw()});
+ d.addEventListener('cancel',e=>{if(!S.g)e.preventDefault()});
+ d.addEventListener('close',()=>{if(!S.g){S.g='m';draw()}});
+ if(!S.g)d.showModal();
+})();
 draw();
 setBg('fry');
 </script>
