@@ -27,7 +27,7 @@ header{position:sticky;top:0;z-index:10;min-height:var(--hh);background:var(--bg
 main{max-width:100%;padding:10px 12px 40px}
 .tab[hidden]{display:none!important}
 #combo{top:34px;font-size:16px;font-weight:700;color:#fff3c4}
-.fryer{--sz:clamp(130px,23vmin,260px);position:relative;height:max(380px,calc(100svh - var(--hh) - 22px));border-radius:16px;border:8px solid #98a2ad;box-shadow:inset 0 8px 24px rgba(0,0,0,.4);background:radial-gradient(circle at 30% 25%,#f7c75a,#d9901f 60%,#b8680f);overflow:hidden;user-select:none;-webkit-user-select:none}
+.fryer{--sz:clamp(130px,23vmin,260px);position:relative;height:380px;height:max(380px,calc(100svh - var(--hh) - 22px));border-radius:16px;border:8px solid #98a2ad;box-shadow:inset 0 8px 24px rgba(0,0,0,.4);background:radial-gradient(circle at 30% 25%,#f7c75a,#d9901f 60%,#b8680f);overflow:hidden;user-select:none;-webkit-user-select:none}
 .fryer::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,240,190,.55) 0 3px,transparent 4px) 0 0/54px 54px,radial-gradient(circle,rgba(255,240,190,.4) 0 2px,transparent 3px) 24px 30px/44px 44px;animation:bub 6s linear infinite}
 @keyframes bub{to{background-position:0 -54px,24px -14px}}
 .ov{position:absolute;left:0;right:0;text-align:center;pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);font-size:14px;padding:0 12px}
@@ -710,7 +710,11 @@ function drop(x,y){
 }
 function pick(o,e){
  if(o.dead||!e.isTrusted)return;
- const x=e.clientX||0,y=e.clientY||0;
+ let x=e.clientX||0,y=e.clientY||0;
+ if(e.detail===0||(!x&&!y)){const rc=o.el.getBoundingClientRect();x=rc.left+rc.width/2;y=rc.top+rc.height/2}
+ const st=stageOf(o);
+ if(st===3){kill(o);cuts=cuts.filter(c=>c!==o);streak=0;AU.sfx('burnt');draw();return}
+ o.st=st;
  if(o.st===0){AU.sfx('raw');const loss=Math.min(S.m,pickVal()*CFG.PEN);S.m-=loss;streak=0;pop('-'+fmt(loss),x,y,true)}
  else{
   if(o.st===1)AU.sfx('half');
@@ -729,7 +733,7 @@ function show(k){
 Object.entries(TABS).forEach(([k,[,btn]])=>{$(btn).onclick=()=>show(k)});
 const KEYS={u:'shop',h:'home',w:'work',c:'col',q:'quest',a:'ach',f:'fry',escape:'fry'};
 addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||!e.key||$('credits').open)return;
  const k=KEYS[e.key.toLowerCase()];
  if(k){e.preventDefault();show(k)}
 });
@@ -750,7 +754,7 @@ setInterval(()=>{
 },100);
 setInterval(save,5000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-$('reset').onclick=()=>{if(confirm('確定要清除進度重新開始嗎？')){try{localStorage.removeItem(KEY)}catch(e){}S=NEW();streak=0;sceneSig='';say('');draw()}};
+$('reset').onclick=()=>{if(confirm('確定要清除進度重新開始嗎？')){try{localStorage.removeItem(KEY)}catch(e){}S=NEW();streak=0;sceneSig='';cuts.forEach(kill);cuts=[];nextSpawn=0;say('');draw()}};
 draw();
 setBg('fry');
 </script>
