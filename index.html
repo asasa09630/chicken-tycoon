@@ -69,6 +69,11 @@ footer{max-width:760px;margin:32px auto 0;display:flex;justify-content:space-bet
 .scene .fw{transform-origin:0 0;opacity:0;animation:fw 4.2s ease-out infinite}
 @keyframes fw{0%{transform:scale(.1);opacity:0}6%{opacity:1}30%{transform:scale(1);opacity:.95}45%{transform:scale(1.1) translateY(4px);opacity:0}100%{transform:scale(1.1);opacity:0}}
 @media(prefers-reduced-motion:reduce){.scene .fw{animation:none;opacity:.8;transform:none}}
+.scene .pet-walk{animation:petwalk 7s ease-in-out infinite}
+.scene .pet{transform-box:fill-box;transform-origin:50% 100%;animation:pethop .9s ease-in-out infinite}
+@keyframes petwalk{0%,100%{transform:translateX(0)}25%{transform:translateX(-14px)}60%{transform:translateX(10px)}}
+@keyframes pethop{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-7px) rotate(-5deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-7px) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.scene .pet-walk,.scene .pet{animation:none}}
 .irow .ic img{width:40px;height:40px;object-fit:contain;display:block;margin:auto}
 .irow small{display:block;color:var(--mute);font-size:13px}
 .irow.own{border-color:var(--gold)}
@@ -490,7 +495,7 @@ function decorLayout(st){
  const own=id=>S.items.includes(id),P={};
  P.d14={x:102,y:301,h:200,z:-1};                       // 鳥居：角色身後的背景
  P.d9={x:612,y:303,h:124,z:0};                        // 櫻花樹：右側人行道
- P.d13={x:st===1?300:st===0?380:340,y:354,h:58,z:1};   // 舞獅：在店門前的馬路上表演
+ P.d13={x:68,y:313,h:80,z:1,pet:1};                   // 舞獅：角色的跟班，在角色左邊蹦跳
  if(st===0){                                          // 攤車：桌面 y=240（x 300～460），傘柱 x=380
   P.d1={x:300,y:212,h:42,z:1};                        // 掛在傘緣
   P.d7={x:409,y:226,h:44,z:1,f:1};                    // 夾在傘柱上
@@ -521,7 +526,8 @@ function decorLayout(st){
 // 圖片框寬 2h，靠下置中、維持比例；f=1 左右翻轉（霓虹招牌的支架要貼牆）
 function decorSVG(L,z){
  return DECOR.filter(d=>S.items.includes(d.id)&&L[d.id]&&L[d.id].z===z).map(d=>{const p=L[d.id];
-  return '<image href="'+d.img+'" x="'+(p.x-p.h)+'" y="'+(p.y-p.h)+'" width="'+(2*p.h)+'" height="'+p.h+'" preserveAspectRatio="xMidYMax meet"'+(p.f?' transform="translate('+(2*p.x)+',0) scale(-1,1)"':'')+'/>'}).join('');
+  const im='<image href="'+d.img+'" x="'+(p.x-p.h)+'" y="'+(p.y-p.h)+'" width="'+(2*p.h)+'" height="'+p.h+'" preserveAspectRatio="xMidYMax meet"'+(p.f?' transform="translate('+(2*p.x)+',0) scale(-1,1)"':'')+'/>';
+  return p.pet?'<g class="pet-walk"><g class="pet">'+im+'</g></g>':im}).join('');
 }
 /* 煙火：天空中輪流綻放，畫在房子後面。可在裝飾品清單關閉 */
 const FW=[[470,78,'#ffd34d',0],[560,52,'#ff6fa8',.7],[395,46,'#7fd4ff',1.4],[600,112,'#a6f06b',2.1],[300,70,'#ff9a3c',2.8],[520,128,'#c99bff',3.5]];
