@@ -66,6 +66,9 @@ footer{max-width:760px;margin:32px auto 0;display:flex;justify-content:space-bet
 .bonusline b{color:var(--red)}
 .irow{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .irow .ic{font-size:30px;text-align:center;line-height:1}
+.scene .fw{transform-origin:0 0;opacity:0;animation:fw 4.2s ease-out infinite}
+@keyframes fw{0%{transform:scale(.1);opacity:0}6%{opacity:1}30%{transform:scale(1);opacity:.95}45%{transform:scale(1.1) translateY(4px);opacity:0}100%{transform:scale(1.1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.scene .fw{animation:none;opacity:.8;transform:none}}
 .irow .ic img{width:40px;height:40px;object-fit:contain;display:block;margin:auto}
 .irow small{display:block;color:var(--mute);font-size:13px}
 .irow.own{border-color:var(--gold)}
@@ -200,20 +203,20 @@ const RB={c:4000,r:40000,e:400000,l:4000000};
 const MATS={w:['🪵','木料'],c:['🧵','布料'],i:['🔩','鐵件'],f:['🥬','食材'],k:['✨','星塵']};
 const STAR_B=.4,STAR_MAX=5,STAR_N=[2,4,7,11,16],STAR_K=[0,0,1,2,4],STAR_M=[1,3,9,27,81];
 const DECOR=[
- {id:'d1',e:'🏮',name:'紅燈籠',b:.005,r:'c',mt:'w',cost:3000,x:110,y:112,h:66,z:1},
- {id:'d2',e:'🪑',name:'小板凳',b:.005,r:'c',mt:'w',cost:8000,x:92,y:348,h:36,z:1},
- {id:'d3',e:'🪴',name:'盆栽',b:.008,r:'c',mt:'w',x:30,y:348,h:60,z:1},
- {id:'d4',e:'📻',name:'老收音機',b:.01,r:'r',mt:'i',craft:{$:40000,i:6,w:4},x:318,y:346,h:40,z:1},
- {id:'d5',e:'🧺',name:'竹籃',b:.008,r:'c',mt:'w',x:552,y:348,h:46,z:1},
- {id:'d6',e:'🎏',name:'招牌旗幟',b:.012,r:'r',mt:'c',craft:{$:200000,c:8,w:6},min:1,x:206,y:304,h:132,z:0},
- {id:'d7',e:'💡',name:'霓虹招牌',b:.02,r:'e',mt:'i',craft:{$:1.5e6,i:14,c:8,k:1},min:2,x:330,y:112,h:60,z:1},
- {id:'d8',e:'🐈',name:'招財貓',b:.02,r:'e',mt:'c',hw:'每日簽到滿 7 天（第一輪）',x:606,y:350,h:58,z:1},
- {id:'d9',e:'🌸',name:'櫻花樹',b:.02,r:'l',mt:'w',craft:{$:12e6,w:30,c:15,k:3},min:3,x:46,y:304,h:150,z:0},
- {id:'d10',e:'🎆',name:'煙火',b:.03,r:'l',mt:'i',x:470,y:304,h:86,z:0},
- {id:'d11',e:'🏆',name:'獎盃',b:.015,r:'r',mt:'i',x:500,y:348,h:48,z:1},
- {id:'d12',e:'🎋',name:'許願竹',b:.02,r:'e',mt:'w',hw:'每日簽到累計 30 天',x:262,y:304,h:96,z:0},
- {id:'d13',e:'🦁',name:'舞獅',b:.025,r:'l',mt:'c',hw:'每日簽到累計 60 天',x:250,y:350,h:64,z:1},
- {id:'d14',e:'⛩️',name:'小鳥居',b:.03,r:'l',mt:'i',hw:'每日簽到累計 100 天',x:590,y:304,h:98,z:0}
+ {id:'d1',e:'🏮',name:'紅燈籠',b:.005,r:'c',mt:'w',cost:3000},
+ {id:'d2',e:'🪑',name:'小板凳',b:.005,r:'c',mt:'w',cost:8000},
+ {id:'d3',e:'🪴',name:'盆栽',b:.008,r:'c',mt:'w'},
+ {id:'d4',e:'📻',name:'老收音機',b:.01,r:'r',mt:'i',craft:{$:40000,i:6,w:4}},
+ {id:'d5',e:'🧺',name:'竹籃',b:.008,r:'c',mt:'w'},
+ {id:'d6',e:'🎏',name:'招牌旗幟',b:.012,r:'r',mt:'c',craft:{$:200000,c:8,w:6},min:1},
+ {id:'d7',e:'💡',name:'霓虹招牌',b:.02,r:'e',mt:'i',craft:{$:1.5e6,i:14,c:8,k:1},min:2},
+ {id:'d8',e:'🐈',name:'招財貓',b:.02,r:'e',mt:'c',hw:'每日簽到滿 7 天（第一輪）'},
+ {id:'d9',e:'🌸',name:'櫻花樹',b:.02,r:'l',mt:'w',craft:{$:12e6,w:30,c:15,k:3},min:3},
+ {id:'d10',e:'🎆',name:'煙火',b:.03,r:'l',mt:'i'},
+ {id:'d11',e:'🏆',name:'獎盃',b:.015,r:'r',mt:'i'},
+ {id:'d12',e:'🎋',name:'許願竹',b:.02,r:'e',mt:'w',hw:'每日簽到累計 30 天'},
+ {id:'d13',e:'🦁',name:'舞獅',b:.025,r:'l',mt:'c',hw:'每日簽到累計 60 天'},
+ {id:'d14',e:'⛩️',name:'小鳥居',b:.03,r:'l',mt:'i',hw:'每日簽到累計 100 天'}
 ];
 const SLOTS=[['hat','帽子'],['apron','圍裙'],['shoes','鞋子'],['acc','配件']];
 const OUTFIT=[
@@ -286,7 +289,7 @@ const AC=[
 const KEY='chicken-tycoon-v2';
 const NEW=()=>{const o={};STAFF.forEach(u=>o[u.id]=0);
  return {m:0,tot:0,clk:0,pf:0,cl:0,cap:0,spd:0,cmb:0,own:o,up:[],ach:[],bs:0,
-  home:0,items:[],worn:{hat:'',apron:'',shoes:'',acc:''},foods:[],flav:[],qc:[],ci:{n:0,last:'',total:0},mats:{w:0,c:0,i:0,f:0,k:0},stars:{},pd:0,pk:0,g:'',ver:3,t:Date.now()}};
+  home:0,items:[],worn:{hat:'',apron:'',shoes:'',acc:''},foods:[],flav:[],qc:[],ci:{n:0,last:'',total:0},mats:{w:0,c:0,i:0,f:0,k:0},stars:{},pd:0,pk:0,g:'',fw:1,ver:3,t:Date.now()}};
 let S=NEW(),mig=false;
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);mig=!p.ver;
  S={...S,...p,own:{...S.own,...(p.own||{})},worn:{...S.worn,...(p.worn||{})},ci:{...S.ci,...(p.ci||{})},mats:{...S.mats,...(p.mats||{})},stars:{...(p.stars||{})}}}}catch(e){}
@@ -442,7 +445,7 @@ function houseSVG(st){
  }else if(st===1){
   g+='<rect x="270" y="185" width="220" height="105" rx="6" fill="#e6b34d" stroke="#8a5a14" stroke-width="2"/>';
   for(let i=0;i<6;i++){const x=262+i*40;g+='<polygon points="'+x+',186 '+(x+40)+',186 '+(x+34)+',148 '+(x+6)+',148" fill="'+(i%2?'#fff':'#c9302c')+'"/>'}
-  g+='<text x="380" y="176" font-size="20" font-weight="700" text-anchor="middle" fill="#fff" stroke="#7a1d1a" stroke-width="1">雞排攤</text>';
+  g+='<rect x="316" y="114" width="128" height="32" rx="6" fill="#fff6dc" stroke="#7a1d1a" stroke-width="2"/><text x="380" y="137" font-size="20" font-weight="700" text-anchor="middle" fill="#c9302c">雞排攤</text>';
   g+='<rect x="290" y="205" width="180" height="52" rx="4" fill="#3a2a1a"/><rect x="300" y="232" width="160" height="20" fill="#f2a81d" opacity=".9"/><rect x="285" y="257" width="190" height="9" rx="3" fill="#9c6b3f"/>';
   g+='<circle cx="312" cy="296" r="17" fill="#333"/><circle cx="312" cy="296" r="6" fill="#aaa"/><circle cx="448" cy="296" r="17" fill="#333"/><circle cx="448" cy="296" r="6" fill="#aaa"/>';
  }else{
@@ -461,6 +464,7 @@ function houseSVG(st){
   g+='<text x="'+((x0+x1)/2)+'" y="'+(sy+29)+'" font-size="26" font-weight="700" text-anchor="middle" fill="#fff">'+(st===4?'雞排大亨 總部':'雞排大亨')+'</text>';
   g+='<rect x="'+(x0+40)+'" y="228" width="64" height="72" fill="#7a4a21" stroke="#4a2a10"/><circle cx="'+(x0+94)+'" cy="266" r="3" fill="#e0a81c"/>';
   g+='<rect x="'+(x0+124)+'" y="222" width="'+(x1-x0-164)+'" height="58" rx="3" fill="#bfe3ff" stroke="#6a8aa8"/>';
+  g+='<rect x="'+(x0+116)+'" y="279" width="'+(x1-x0-148)+'" height="8" rx="2" fill="#9c6b3f" stroke="#6b4524"/>';
   for(let i=0;i<6;i++){const ax=x0+120+i*((x1-x0-150)/6);g+='<polygon points="'+ax+',222 '+(ax+(x1-x0-150)/6)+',222 '+(ax+(x1-x0-150)/6-4)+',204 '+(ax+4)+',204" fill="'+(i%2?'#fff':'#c9302c')+'"/>'}
   if(st===4)g+='<rect x="'+(x1-30)+'" y="-20" width="4" height="40" fill="#555"/><polygon points="'+(x1-26)+',-18 '+(x1+6)+',-8 '+(x1-26)+',2" fill="#c9302c"/>';
  }
@@ -480,15 +484,63 @@ function outfitIcons(){
   s+='<circle cx="34" cy="'+y+'" r="17" fill="#fff" fill-opacity=".85" stroke="#e0a81c" stroke-width="2"/><text x="34" y="'+(y+7)+'" font-size="20" text-anchor="middle" '+EMO+'>'+o.e+'</text>'});
  return s;
 }
+/* 裝飾擺放：依房子階段給每件 x（中心）、y（底部）、h（高度）、z（-1 房子後面、0 角色後面、1 角色前面）、f（左右翻轉）。
+   畫面 640x360，人行道 y=300～309。招財貓、獎盃、收音機放在桌上或櫃台上，燈籠掛在屋簷，霓虹招牌固定在牆或傘柱上 */
+function decorLayout(st){
+ const own=id=>S.items.includes(id),P={};
+ P.d14={x:102,y:301,h:200,z:-1};                       // 鳥居：角色身後的背景
+ P.d9={x:612,y:303,h:124,z:0};                        // 櫻花樹：右側人行道
+ P.d13={x:st===1?300:st===0?380:340,y:354,h:58,z:1};   // 舞獅：在店門前的馬路上表演
+ if(st===0){                                          // 攤車：桌面 y=240（x 300～460），傘柱 x=380
+  P.d1={x:300,y:212,h:42,z:1};                        // 掛在傘緣
+  P.d7={x:409,y:226,h:44,z:1,f:1};                    // 夾在傘柱上
+  P.d11={x:318,y:241,h:26,z:1};P.d8={x:440,y:241,h:32,z:1};
+  P.d2={x:226,y:306,h:24,z:1};
+  P.d4=own('d2')?{x:226,y:285,h:20,z:1}:{x:226,y:306,h:20,z:1}; // 有板凳就放板凳上
+  P.d6={x:279,y:304,h:110,z:0};
+  P.d3={x:480,y:305,h:36,z:1};P.d5={x:507,y:306,h:26,z:1};P.d12={x:552,y:304,h:84,z:0};
+ }else if(st===1){                                    // 餐車：出餐台 y=257（x 285～475），車身右側 x=490
+  P.d1={x:296,y:228,h:40,z:1};                        // 掛在遮雨棚下
+  P.d7={x:518,y:236,h:46,z:1,f:1};                    // 掛在車身右側
+  P.d11={x:301,y:258,h:24,z:1};P.d8={x:329,y:258,h:30,z:1};P.d4={x:456,y:258,h:22,z:1};
+  P.d2={x:404,y:308,h:24,z:1};                        // 板凳在餐車前
+  P.d6={x:244,y:304,h:116,z:0};
+  P.d3={x:512,y:305,h:36,z:1};P.d5={x:540,y:306,h:26,z:1};P.d12={x:572,y:304,h:84,z:0};
+ }else{                                               // 店面以上：門 x0+40～104，窗戶與櫃台 x0+124～x1-40，櫃台面 y=280
+  const x0=st===4?190:210,x1=st===4?540:520;
+  P.d1={x:x0+20,y:240,h:44,z:1};                      // 門左邊的燈籠
+  P.d3={x:x0+20,y:305,h:40,z:1};                      // 門左邊的盆栽
+  P.d12={x:x0+136,y:302,h:70,z:0};                    // 許願竹靠在窗戶左邊，不擋門
+  P.d8={x:x1-135,y:281,h:36,z:1};P.d11={x:x1-95,y:281,h:30,z:1};P.d4={x:x1-60,y:281,h:24,z:1};
+  P.d2={x:x1-120,y:308,h:24,z:1};P.d5={x:x1-84,y:308,h:24,z:1};
+  P.d6={x:x1-18,y:304,h:116,z:0};
+  P.d7={x:x1+28,y:st===2?190:150,h:48,z:1,f:1};       // 從右牆伸出來
+ }
+ return P;
+}
+// 圖片框寬 2h，靠下置中、維持比例；f=1 左右翻轉（霓虹招牌的支架要貼牆）
+function decorSVG(L,z){
+ return DECOR.filter(d=>S.items.includes(d.id)&&L[d.id]&&L[d.id].z===z).map(d=>{const p=L[d.id];
+  return '<image href="'+d.img+'" x="'+(p.x-p.h)+'" y="'+(p.y-p.h)+'" width="'+(2*p.h)+'" height="'+p.h+'" preserveAspectRatio="xMidYMax meet"'+(p.f?' transform="translate('+(2*p.x)+',0) scale(-1,1)"':'')+'/>'}).join('');
+}
+/* 煙火：天空中輪流綻放，畫在房子後面。可在裝飾品清單關閉 */
+const FW=[[470,78,'#ffd34d',0],[560,52,'#ff6fa8',.7],[395,46,'#7fd4ff',1.4],[600,112,'#a6f06b',2.1],[300,70,'#ff9a3c',2.8],[520,128,'#c99bff',3.5]];
+function fireworksSVG(){
+ return FW.map(([x,y,c,dl])=>{let p='';
+  for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?26:38,cx=Math.cos(a),cy=Math.sin(a);
+   p+='<line x1="'+(cx*8).toFixed(1)+'" y1="'+(cy*8).toFixed(1)+'" x2="'+(cx*(r-5)).toFixed(1)+'" y2="'+(cy*(r-5)).toFixed(1)+'" stroke="'+c+'" stroke-width="2" stroke-linecap="round" opacity=".55"/>';
+   p+='<circle cx="'+(cx*r).toFixed(1)+'" cy="'+(cy*r).toFixed(1)+'" r="'+(i%2?2.6:3.6)+'" fill="'+c+'"/>'}
+  return '<g transform="translate('+x+','+y+')"><g class="fw" style="animation-delay:'+dl+'s">'+p+'<circle r="5" fill="#fff"/></g></g>'}).join('');
+}
 function sceneSVG(){
  let s='<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="我的雞排攤"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#fdf1d8"/></linearGradient></defs>';
  s+='<rect width="640" height="360" fill="url(#sky)"/><rect y="300" width="640" height="60" fill="#8c8f94"/><rect y="300" width="640" height="9" fill="#b7b9bd"/>';
- s+=houseSVG(S.home);
+ const L=decorLayout(S.home);
+ if(S.items.includes('d10')&&S.fw!==0)s+=fireworksSVG();
+ s+=decorSVG(L,-1)+houseSVG(S.home)+decorSVG(L,0);
  s+='<path d="M0 36 Q320 70 640 36" stroke="#555" stroke-width="2" fill="none"/>';
  for(let i=0;i<=10;i++){const t=i/10,x=640*t,y=(1-t)*(1-t)*36+2*(1-t)*t*70+t*t*36;s+='<circle cx="'+x.toFixed(1)+'" cy="'+(y+3).toFixed(1)+'" r="4" fill="#ffe27a"/>'}
- // 裝飾圖：x 中心、y 底部、h 高度；z=0 在角色後面，z=1 在角色前面。圖片框寬 2h，靠下置中、維持比例
- const dec=z=>DECOR.filter(d=>d.z===z&&S.items.includes(d.id)).map(d=>'<image href="'+d.img+'" x="'+(d.x-d.h)+'" y="'+(d.y-d.h)+'" width="'+(2*d.h)+'" height="'+d.h+'" preserveAspectRatio="xMidYMax meet"/>').join('');
- s+=dec(0)+avatarSVG()+dec(1)+outfitIcons();
+ s+=avatarSVG()+decorSVG(L,1)+outfitIcons();
  return s+'</svg>';
 }
 /* ---------- 物品列 ---------- */
@@ -513,7 +565,7 @@ const H={};
  H.char={row:cr,btn:cb,g:''};
  cb.onclick=()=>{S.g=gKey()==='f'?'m':'f';AU.sfx('wear');draw()};
  btn.onclick=()=>{const n=HOUSE[S.home+1];if(n&&S.m>=n.cost){S.m-=n.cost;S.home++;AU.sfx('craft');draw()}};
- DECOR.forEach(d=>{d.hr=mk(d,$('h-decor'));d.hr.btn.onclick=()=>{if(!owns(d)&&d.cost&&S.m>=d.cost){S.m-=d.cost;give(d);AU.sfx('buy');draw()}}});
+ DECOR.forEach(d=>{d.hr=mk(d,$('h-decor'));d.hr.btn.onclick=()=>{if(d.id==='d10'&&owns(d)){S.fw=S.fw!==0?0:1;save();draw();return}if(!owns(d)&&d.cost&&S.m>=d.cost){S.m-=d.cost;give(d);AU.sfx('buy');draw()}}});
  SLOTS.forEach(([k,label])=>{
   $('h-outfit').appendChild(el('h3','',label));
   const box=el('div','list','');$('h-outfit').appendChild(box);
@@ -530,12 +582,13 @@ function updHomeRow(it){
  r.sm.textContent='加成 +'+pctf(o?ib(it):it.b)+' 全部收入';
  if(o){
   if(isO){const w=S.worn[it.slot]===it.id;r.btn.style.display='';r.btn.className='btn'+(w?' pri':'');r.btn.textContent=w?'脫下':'穿上';r.span.textContent=''}
+  else if(it.id==='d10'){r.btn.style.display='';r.btn.className='btn'+(S.fw!==0?' pri':'');r.btn.textContent=S.fw!==0?'關閉煙火':'開啟煙火';r.span.textContent=''}
   else{r.btn.style.display='none';r.span.textContent='已擁有'}
  }else if(it.cost){r.btn.style.display='';r.span.textContent='';r.btn.textContent=fmt(it.cost)+' 元';r.btn.className='btn'+(S.m>=it.cost?'':' no')}
  else{r.btn.style.display='none';r.span.textContent=it.craft?'到工坊合成':howText(it)}
 }
 function updHome(){
- const sig=S.home+'|'+S.items.join(',')+'|'+JSON.stringify(S.worn)+'|'+gKey();
+ const sig=S.home+'|'+S.items.join(',')+'|'+JSON.stringify(S.worn)+'|'+gKey()+'|'+S.fw;
  if(sig!==sceneSig){sceneSig=sig;$('scene').innerHTML=sceneSVG()}
  const g=gKey();
  if(H.char.g!==g){H.char.g=g;
