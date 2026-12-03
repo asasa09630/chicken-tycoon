@@ -129,17 +129,17 @@ main{max-width:100%;padding:12px 12px 40px}
 @media(prefers-reduced-motion:reduce){.pop,.cut,.fryer::before,.toast{animation:none}.cut img,.cut.out{transition:none}}
 /* ---- 雞排攤（一局 90 秒） ---- */
 .stall{--rs:clamp(58px,10vmin,96px);position:relative;height:540px;height:max(540px,calc(100svh - var(--hh) - 30px));border-radius:22px;border:6px solid #3b3f46;box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--red);overflow:hidden;display:grid;grid-template-rows:44% 16px 1fr;user-select:none;-webkit-user-select:none;background:#2a2320}
-.street{position:relative;background:linear-gradient(rgba(10,14,30,.05),rgba(10,14,30,.3)),url(images/bg/fry.webp) center 40%/cover}
+.street{position:relative;background:linear-gradient(rgba(10,14,30,.05),rgba(10,14,30,.3)),url(images/stage/street.webp) center 62%/cover}
 .rhud{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:8px;z-index:3;pointer-events:none}
 .rhud span{background:rgba(31,58,95,.9);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:2px 14px;font-size:15px}
 .rhud span:empty{display:none}
 .custs{position:absolute;left:0;right:0;bottom:0;height:86%;display:grid;grid-template-columns:repeat(3,1fr);gap:3%;padding:0 5%}
 .cust{position:relative;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);animation:cin .45s ease-out;touch-action:manipulation}
-.cust .who{font-size:clamp(70px,14vmin,130px);line-height:.95;font-family:var(--emo);filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
-.cust .who img{height:clamp(110px,22vmin,220px);width:auto;display:block}
+.cust .who{line-height:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.cust .who img{height:clamp(110px,24vmin,230px);max-width:100%;object-fit:contain;object-position:bottom;display:block;pointer-events:none}
 .cust .bub{position:relative;background:#fff;border:2px solid var(--line);border-radius:14px;padding:3px 12px;font-size:16px;margin-bottom:6px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .cust .bub::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
-.cust .bub em{font-style:normal;font-family:var(--emo)}
+.cust .bub img{height:1.35em;vertical-align:-.35em;margin-left:2px}
 .cust .pat{width:64%;height:8px;background:rgba(0,0,0,.4);border-radius:4px;overflow:hidden;margin-bottom:6px}
 .cust .pat i{display:block;height:100%;width:100%;background:#4cc76a}
 .cust .mood{position:absolute;top:28%;right:8%;font-size:36px;font-family:var(--emo);animation:mood .35s ease-out}
@@ -153,8 +153,7 @@ main{max-width:100%;padding:12px 12px 40px}
 .ritem.has{border:2px solid transparent}
 .ritem.sel{border-color:var(--red);background:rgba(212,72,59,.15);box-shadow:0 0 0 3px rgba(212,72,59,.25)}
 .ritem img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));pointer-events:none}
-.ritem.sliced::after{content:"";position:absolute;inset:22% 16%;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 17%,rgba(90,45,15,.75) 17% 21%)}
-.ritem .bd{position:absolute;right:-8px;top:-8px;font-size:20px;font-family:var(--emo);pointer-events:none}
+.ritem .bd{position:absolute;right:-8px;top:-10px;width:auto;height:44%;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .ritem .q{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font-size:11px;line-height:1;padding:3px 8px;border-radius:999px;background:var(--paper);border:2px solid var(--gold);color:var(--mute);white-space:nowrap;pointer-events:none}
 .bench{display:grid;grid-template-columns:1fr auto;gap:12px;min-height:0}
 .pot{--sz:clamp(62px,11vmin,118px);position:relative;min-height:0;border-radius:28px;border:10px solid #2e3238;box-shadow:inset 0 8px 20px rgba(0,0,0,.45);background:radial-gradient(circle at 30% 25%,#f7c75a,#d9901f 60%,#b8680f);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px 10px;padding:10px;overflow:hidden}
@@ -163,22 +162,23 @@ main{max-width:100%;padding:12px 12px 40px}
 .tools{display:flex;flex-direction:column;gap:8px;justify-content:center}
 .tool{width:clamp(60px,9vmin,82px);padding:6px 4px;border-radius:14px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);cursor:pointer;display:grid;justify-items:center;gap:2px;font-size:28px;line-height:1.1;touch-action:manipulation}
 .tool em{font-style:normal;font-family:var(--emo)}
+.tool img{height:34px;width:auto;pointer-events:none}
 .tool small{font-size:12px;color:var(--mute)}
 .tool[hidden]{display:none}
 .tool:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
-.hand{position:absolute;z-index:6;height:56px;display:flex;align-items:center;cursor:pointer;touch-action:manipulation;width:0}
+.hand{position:absolute;z-index:6;height:76px;display:flex;align-items:center;cursor:pointer;touch-action:manipulation;width:0}
 .hand.R{right:0;flex-direction:row}
 .hand.L{left:0;flex-direction:row-reverse}
-.hand .pm{flex:none;font-size:46px;line-height:1;font-family:var(--emo);filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.hand .pm{flex:none;height:100%;width:auto;display:block;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 .hand.L .pm{transform:scaleX(-1)}
-.hand .sl{flex:1;height:30px;min-width:0;border-radius:8px;background:repeating-linear-gradient(90deg,#222 0 12px,#f2f2f2 12px 24px);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.hand .sl{flex:1;height:73%;margin-bottom:6px;min-width:0;margin-left:-2px;margin-right:-2px;border-top:2px solid #3a2a26;border-bottom:2px solid #3a2a26;background:linear-gradient(rgba(255,255,255,.22),transparent 35%,rgba(0,0,0,.28)),repeating-linear-gradient(90deg,#4f3d3b 0 22px,#9b8f8a 22px 34px);box-shadow:0 3px 6px rgba(0,0,0,.4)}
 .hand .hp{position:absolute;top:-12px;left:20%;right:20%;height:7px;background:rgba(0,0,0,.45);border-radius:4px;overflow:hidden}
 .hand .hp i{display:block;height:100%;background:#ff5a4d}
 .hand.hit .pm{animation:hit .18s}
 @keyframes hit{50%{transform:translateY(-6px) rotate(-12deg) scale(1.15);filter:sepia(1) saturate(6) hue-rotate(-30deg)}}
 .hand.L.hit .pm{animation-name:hitL}
 @keyframes hitL{50%{transform:scaleX(-1) translateY(-6px) rotate(-12deg) scale(1.15);filter:sepia(1) saturate(6) hue-rotate(-30deg)}}
-.warn{position:absolute;z-index:6;width:18px;height:64px;border-radius:9px;background:rgba(212,72,59,.85);animation:blink .25s steps(2) infinite;pointer-events:none}
+.warn{position:absolute;z-index:6;width:18px;height:84px;border-radius:9px;background:rgba(212,72,59,.85);animation:blink .25s steps(2) infinite;pointer-events:none}
 .warn.R{right:0}.warn.L{left:0}
 @keyframes blink{50%{opacity:.2}}
 .openp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;width:min(480px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;padding:18px 20px;text-align:center}
@@ -265,7 +265,7 @@ dialog#gsel p{margin:0 0 12px;color:var(--mute);font-size:14px}
 <div class="counter"></div>
 <div class="work" id="work"><div class="rack" id="rack" aria-label="瀝油架"></div>
 <div class="bench"><div class="pot" id="pot" aria-label="炸鍋，點金黃的雞排放上瀝油架"></div>
-<div class="tools"><button class="tool" id="tpep"><em>🧂</em><small>胡椒</small></button><button class="tool" id="tchi"><em>🌶️</em><small>辣味</small></button><button class="tool" id="tknife"><em>🔪</em><small>切塊</small></button></div></div></div>
+<div class="tools"><button class="tool" id="tpep"><img alt="" src="images/stage/pep.webp"><small>胡椒</small></button><button class="tool" id="tchi"><img alt="" src="images/stage/chi.webp"><small>辣味</small></button><button class="tool" id="tknife"><em>🔪</em><small>切塊</small></button></div></div></div>
 <div class="openp wa" id="openp"></div>
 </section>
 <section class="sec wa tab" id="t-shop" hidden>
@@ -904,8 +904,9 @@ const DIFF=[null,
  {iv:[4,7],pat:22,sp:.6,cut:.5,multi:.3,thief:{ev:[9,15],t:5,hp:5}}];
 const DIFF_TXT=['','只點雞排，沒有小偷','加上調味，出現小偷','加上切塊、一次點 2 份'];
 const RDUR=90,RACK_N=4,CSLOTS=3;
-const CUSTS=['👨‍💼','👧','👵','🧑‍🦱','🧑‍🔧'];
-const SPICE=['','🧂','🌶️'],SPN=['原味','胡椒','辣味'],TAGS=['生','半熟','剛好'];
+const CUSTS=[1,2,3,4,5].map(i=>'images/stage/c'+i+'.webp'),STG={pep:'images/stage/pep.webp',chi:'images/stage/chi.webp',sliced:'images/stage/sliced.webp',hand:'images/stage/hand.webp'};
+CUSTS.concat(Object.values(STG)).forEach(s=>{const i=new Image();i.src=s});
+const SPICE=['','<img alt="胡椒" src="'+STG.pep+'">','<img alt="辣味" src="'+STG.chi+'">'],SPN=['原味','胡椒','辣味'],TAGS=['生','半熟','剛好'];
 let R=null,selDiff=1,lastRes=null;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const atkPow=()=>1+S.atk;
@@ -977,7 +978,7 @@ function renderRack(){
  const box=$('rack');box.innerHTML='';
  for(let i=0;i<RACK_N;i++){
   const it=R&&R.rack[i],b=el('button','ritem'+(it?' has':'')+(it&&it.cut?' sliced':'')+(R&&R.sel===i?' sel':''),'');
-  if(it){b.innerHTML='<img alt="" src="'+(it.q===2?IMG.done:IMG.half)+'">'+(it.sp?'<span class="bd">'+SPICE[it.sp]+'</span>':'')+(it.q===1?'<span class="q">半熟</span>':'');
+  if(it){b.innerHTML='<img alt="" src="'+(it.cut?STG.sliced:it.q===2?IMG.done:IMG.half)+'">'+(it.sp?SPICE[it.sp].replace('<img','<img class="bd"'):'')+(it.q===1?'<span class="q">半熟</span>':'');
    b.setAttribute('aria-label',(it.q===2?'金黃':'半熟')+'雞排，'+SPN[it.sp]+(it.cut?'，切塊':''));
    b.onclick=()=>{if(!R||!R.on)return;R.sel=R.sel===i?-1:i;AU.sfx('tab',1.3);renderRack()}}
   box.appendChild(b);
@@ -992,11 +993,11 @@ function tool(kind,e){
 }
 $('tpep').onclick=e=>tool(1,e);$('tchi').onclick=e=>tool(2,e);$('tknife').onclick=e=>tool('cut',e);
 /* 客人 */
-function bubTxt(o){return '雞排'+(o.n>1?' x'+o.n:'')+(o.sp?' <em>'+SPICE[o.sp]+'</em>':'')+(o.cut?' 切':'')}
+function bubTxt(o){return '雞排'+(o.n>1?' x'+o.n:'')+(o.sp?' '+SPICE[o.sp]:'')+(o.cut?' 切':'')}
 function custSpawn(slot){
  const d=R.d,o={n:Math.random()<d.multi?2:1,sp:Math.random()<d.sp?(Math.random()<.5?1:2):0,cut:Math.random()<d.cut};
  const b=el('button','cust','<div class="bub"></div><div class="pat"><i></i></div><div class="who"></div>');
- b.querySelector('.bub').innerHTML=bubTxt(o);b.querySelector('.who').textContent=CUSTS[Math.floor(Math.random()*CUSTS.length)];
+ b.querySelector('.bub').innerHTML=bubTxt(o);b.querySelector('.who').innerHTML='<img alt="" draggable="false" src="'+CUSTS[Math.floor(Math.random()*CUSTS.length)]+'">';
  b.setAttribute('aria-label','客人，點餐：'+'雞排 '+o.n+' 份，'+SPN[o.sp]+(o.cut?'，切塊':''));
  b.style.gridColumn=slot+1;b.style.gridRow=1;
  const c={slot,el:b,o,pat:d.pat,patMax:d.pat,bar:b.querySelector('.pat i'),gone:false};
@@ -1037,9 +1038,9 @@ function serve(c,e){
 function thiefSpawn(){
  const d=R.d.thief,side=Math.random()<.5?'L':'R',stall=$('t-fry'),sr=stall.getBoundingClientRect(),items=$('rack').children;
  const a=items[0].getBoundingClientRect(),z=items[items.length-1].getBoundingClientRect();
- const top=a.top-sr.top+a.height/2-28,reach=side==='L'?a.left-sr.left+a.width*.55:sr.right-z.right+z.width*.55;
+ const top=a.top-sr.top+a.height/2-38,reach=side==='L'?a.left-sr.left+a.width*.55:sr.right-z.right+z.width*.55;
  const hp=d.hp+2*S.home;
- const h=el('div','hand '+side,'<span class="pm">✋</span><span class="sl"></span><span class="hp"><i></i></span>');
+ const h=el('div','hand '+side,'<img class="pm" alt="" draggable="false" src="'+STG.hand+'"><span class="sl"></span><span class="hp"><i></i></span>');
  h.style.top=top+'px';
  const w=el('div','warn '+side,'');w.style.top=(top-4)+'px';stall.appendChild(w);
  const o={side,el:h,w,hp,hpMax:hp,p:0,warn:.9,ret:false,reach,dur:d.t};
