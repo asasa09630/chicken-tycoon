@@ -317,7 +317,7 @@ dialog#gsel p{margin:0 0 12px;color:var(--mute);font-size:14px}
 <div class="counter"></div>
 <div class="work" id="work"><div class="rack" id="rack" data-ia="ariaRack"></div><div class="fbar" id="fbar" hidden></div>
 <div class="bench"><div class="pot" id="pot" data-ia="ariaPot"></div>
-<div class="tools"><button class="tool" id="tpep"><img alt="" src="images/stage/pep.webp"><small data-i="tPep"></small></button><button class="tool" id="tchi"><img alt="" src="images/stage/chi.webp"><small data-i="tChi"></small></button><button class="tool" id="tknife"><em>🔪</em><small data-i="tKnife"></small></button><button class="tool" id="ttrash"><img alt="" src="images/stage/trash.webp"><small data-i="tTrash"></small></button></div></div></div>
+<div class="tools"><button class="tool" id="tpep"><img alt="" src="images/stage/pep.webp"><small data-i="tPep"></small></button><button class="tool" id="tchi"><img alt="" src="images/stage/chi.webp"><small data-i="tChi"></small></button><button class="tool" id="tknife"><img alt="" src="images/stage/knife.webp"><small data-i="tKnife"></small></button><button class="tool" id="ttrash"><img alt="" src="images/stage/trash.webp"><small data-i="tTrash"></small></button></div></div></div>
 <div class="openp wa" id="openp"></div>
 </section>
 <section class="sec wa tab" id="t-shop" hidden>
@@ -435,18 +435,18 @@ const DECOR=[
 ];
 const SLOTS=[['hat','帽子'],['apron','圍裙'],['shoes','鞋子'],['acc','配件']];
 const OUTFIT=[
- {id:'h1',slot:'hat',e:'🧢',name:'棒球帽',b:.005,r:'c',mt:'c',cost:5000},
- {id:'h2',slot:'hat',e:'👒',name:'草帽',b:.005,r:'c',mt:'c'},
- {id:'h3',slot:'hat',e:'🎩',name:'紳士帽',b:.01,r:'r',mt:'c',hw:NM},
- {id:'h4',slot:'hat',e:'👑',name:'皇冠',b:.02,r:'e',mt:'i'},
- {id:'a1',slot:'apron',e:'🟥',color:'#c9302c',name:'紅圍裙',b:.005,r:'c',mt:'c',cost:10000},
- {id:'a2',slot:'apron',e:'🟦',color:'#2f5d9e',name:'藍染圍裙',b:.008,r:'r',mt:'c'},
- {id:'a3',slot:'apron',e:'🟨',color:'#e0a81c',name:'金色圍裙',b:.02,r:'e',mt:'c',hw:NM},
- {id:'s1',slot:'shoes',e:'👟',color:'#f1f1f1',name:'白布鞋',b:.005,r:'c',mt:'c',cost:15000},
- {id:'s2',slot:'shoes',e:'🥾',color:'#7a4a21',name:'工作靴',b:.01,r:'r',mt:'i',hw:NM},
- {id:'c1',slot:'acc',e:'🕶️',name:'墨鏡',b:.01,r:'r',mt:'i',hw:NM,ax:0,ay:-71,as:17},
- {id:'c2',slot:'acc',e:'🧣',name:'毛巾',b:.008,r:'c',mt:'c',ax:0,ay:-58,as:19},
- {id:'c3',slot:'acc',e:'🏅',name:'獎牌',b:.012,r:'r',mt:'i',ax:0,ay:-42,as:15}
+ {id:'h1',img:'images/outfit/cap.webp',slot:'hat',e:'🧢',name:'棒球帽',b:.005,r:'c',mt:'c',cost:5000},
+ {id:'h2',img:'images/outfit/straw.webp',slot:'hat',e:'👒',name:'草帽',b:.005,r:'c',mt:'c'},
+ {id:'h3',img:'images/outfit/top.webp',slot:'hat',e:'🎩',name:'紳士帽',b:.01,r:'r',mt:'c',hw:NM},
+ {id:'h4',img:'images/outfit/crown.webp',slot:'hat',e:'👑',name:'皇冠',b:.02,r:'e',mt:'i'},
+ {id:'a1',img:'images/outfit/ap_red.webp',slot:'apron',e:'🟥',color:'#c9302c',name:'紅圍裙',b:.005,r:'c',mt:'c',cost:10000},
+ {id:'a2',img:'images/outfit/ap_indigo.webp',slot:'apron',e:'🟦',color:'#2f5d9e',name:'藍染圍裙',b:.008,r:'r',mt:'c'},
+ {id:'a3',img:'images/outfit/ap_gold.webp',slot:'apron',e:'🟨',color:'#e0a81c',name:'金色圍裙',b:.02,r:'e',mt:'c',hw:NM},
+ {id:'s1',img:'images/outfit/sneaker.webp',slot:'shoes',e:'👟',color:'#f1f1f1',name:'白布鞋',b:.005,r:'c',mt:'c',cost:15000},
+ {id:'s2',img:'images/outfit/boots.webp',slot:'shoes',e:'🥾',color:'#7a4a21',name:'工作靴',b:.01,r:'r',mt:'i',hw:NM},
+ {id:'c1',img:'images/outfit/shades.webp',slot:'acc',e:'🕶️',name:'墨鏡',b:.01,r:'r',mt:'i',hw:NM,ax:0,ay:-71,as:17},
+ {id:'c2',img:'images/outfit/towel.webp',slot:'acc',e:'🧣',name:'毛巾',b:.008,r:'c',mt:'c',ax:0,ay:-58,as:19},
+ {id:'c3',img:'images/outfit/medal.webp',slot:'acc',e:'🏅',name:'獎牌',b:.012,r:'r',mt:'i',ax:0,ay:-42,as:15}
 ];
 const FOODS=[
  {id:'f1',img:'images/farm/f1.webp',e:'🍗',name:'鹹酥雞',r:'c',mt:'f',cost:2000},
@@ -494,11 +494,11 @@ const ALL=[...DECOR,...OUTFIT,...FOODS];
 MK_RW.forEach(([m,s,id])=>{const it=ALL.find(x=>x.id===id);it.hw='夜市獎勵：'+MKZH[m]+' 拿到 '+'★'.repeat(s);it.mkrw=[m,s]});
 const FOOD_B=.015,FOOD_SET=.10,FLAV_B=.01,FLAV_SET=.08;
 const FLAV=[
- {id:'l1',e:'🧂',name:'胡椒鹽',cond:'撈起 100 塊全熟雞排',ok:()=>S.pf>=100,prog:()=>Math.min(S.pf,100)+'/100'},
- {id:'l2',e:'🌶️',name:'辣味粉',cond:'達成 10 連擊',ok:()=>S.bs>=10,prog:()=>Math.min(S.bs,10)+'/10'},
- {id:'l3',e:'🍑',name:'梅子粉',cond:'累積賺到 100 萬元',ok:()=>S.tot>=1e6,prog:()=>fmt(Math.min(S.tot,1e6))+'/'+T('m1')},
- {id:'l4',e:'🍃',name:'海苔粉',cond:'攤位升到「店面」',ok:()=>S.home>=2,prog:()=>tz(HOUSE[S.home].name)},
- {id:'l5',e:'🧀',name:'起司粉',cond:'火力升到 3 級',ok:()=>S.spd>=3,prog:()=>'Lv '+Math.min(S.spd,3)+'/3'}
+ {id:'l1',img:'images/outfit/fl_salt.webp',e:'🧂',name:'胡椒鹽',cond:'撈起 100 塊全熟雞排',ok:()=>S.pf>=100,prog:()=>Math.min(S.pf,100)+'/100'},
+ {id:'l2',img:'images/outfit/fl_chili.webp',e:'🌶️',name:'辣味粉',cond:'達成 10 連擊',ok:()=>S.bs>=10,prog:()=>Math.min(S.bs,10)+'/10'},
+ {id:'l3',img:'images/outfit/fl_plum.webp',e:'🍑',name:'梅子粉',cond:'累積賺到 100 萬元',ok:()=>S.tot>=1e6,prog:()=>fmt(Math.min(S.tot,1e6))+'/'+T('m1')},
+ {id:'l4',img:'images/outfit/fl_nori.webp',e:'🍃',name:'海苔粉',cond:'攤位升到「店面」',ok:()=>S.home>=2,prog:()=>tz(HOUSE[S.home].name)},
+ {id:'l5',img:'images/outfit/fl_cheese.webp',e:'🧀',name:'起司粉',cond:'火力升到 3 級',ok:()=>S.spd>=3,prog:()=>'Lv '+Math.min(S.spd,3)+'/3'}
 ];
 /* ----- 簽到與任務 ----- */
 const CI=[[180,150],[240,200],[360,300],[480,450],[720,700],[960,1000],[1800,2000]];
@@ -759,41 +759,22 @@ function chk(){
 }
 /* ---------- 家園畫面 ---------- */
 const EMO="font-family=\"'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif\"";
+/* 房子圖：images/house/h0~h4.webp（house/make_house.py，2026-12-05 使用者生成的五合一圖切出來）。
+   HG：r 圖片寬高比、h 畫面中的高度、cx 中心 x，底部都貼在人行道 y=307。
+   sg：招牌中心（圖片比例 fx、fy）、字、字級、顏色。圖上的招牌是空白的，字由這裡疊上去。
+   下面的 door、ctr（櫃台左右與檯面高度）、awn（遮雨棚下緣）也是圖片比例，給裝飾擺放用 */
+const HG=[
+ {r:362/455,h:175,cx:380,sg:[.51,.725,'雞排',13,'#7a2a12']},
+ {r:441/426,h:170,cx:380,sg:[.43,.10,'雞排攤',20,'#c9302c']},
+ {r:406/383,h:215,cx:368,sg:[.495,.255,'雞排大亨',22,'#fff'],door:[.12,.30],ctr:[.37,.88,.76],awn:.47},
+ {r:430/518,h:270,cx:368,sg:[.51,.45,'雞排大亨',20,'#fff'],door:[.14,.33],ctr:[.39,.93,.815],awn:.62},
+ {r:459/646,h:300,cx:368,sg:[.535,.72,'雞排大亨 總部',17,'#fff'],door:[.17,.33],ctr:[.37,.88,.915],awn:.845}
+];
+function hgeo(st){const g=HG[st],w=g.h*g.r,x0=g.cx-w/2,top=307-g.h;return {g,w,x0,top,X:f=>x0+f*w,Y:f=>top+f*g.h}}
 function houseSVG(st){
- let g='';
- if(st===0){
-  g+='<path d="M290 175 Q380 85 470 175 Z" fill="#c9302c"/><path d="M335 150 Q380 100 425 150 L380 175 Z" fill="#fff" opacity=".85"/><rect x="377" y="172" width="6" height="92" fill="#555"/>';
-  g+='<rect x="300" y="240" width="160" height="18" rx="3" fill="#9c6b3f"/><rect x="312" y="258" width="8" height="42" fill="#6b4524"/><rect x="440" y="258" width="8" height="42" fill="#6b4524"/>';
-  g+='<ellipse cx="380" cy="236" rx="30" ry="9" fill="#3a3a3a"/><ellipse cx="380" cy="234" rx="24" ry="5" fill="#f2a81d"/>';
-  g+='<rect x="332" y="268" width="96" height="24" rx="4" fill="#f2a81d"/><text x="380" y="286" font-size="16" font-weight="700" text-anchor="middle" fill="#7a2a12">雞排</text>';
-  g+='<circle cx="330" cy="302" r="16" fill="#333"/><circle cx="330" cy="302" r="6" fill="#aaa"/><circle cx="430" cy="302" r="16" fill="#333"/><circle cx="430" cy="302" r="6" fill="#aaa"/>';
- }else if(st===1){
-  g+='<rect x="270" y="185" width="220" height="105" rx="6" fill="#e6b34d" stroke="#8a5a14" stroke-width="2"/>';
-  for(let i=0;i<6;i++){const x=262+i*40;g+='<polygon points="'+x+',186 '+(x+40)+',186 '+(x+34)+',148 '+(x+6)+',148" fill="'+(i%2?'#fff':'#c9302c')+'"/>'}
-  g+='<rect x="316" y="114" width="128" height="32" rx="6" fill="#fff6dc" stroke="#7a1d1a" stroke-width="2"/><text x="380" y="137" font-size="20" font-weight="700" text-anchor="middle" fill="#c9302c">雞排攤</text>';
-  g+='<rect x="290" y="205" width="180" height="52" rx="4" fill="#3a2a1a"/><rect x="300" y="232" width="160" height="20" fill="#f2a81d" opacity=".9"/><rect x="285" y="257" width="190" height="9" rx="3" fill="#9c6b3f"/>';
-  g+='<circle cx="312" cy="296" r="17" fill="#333"/><circle cx="312" cy="296" r="6" fill="#aaa"/><circle cx="448" cy="296" r="17" fill="#333"/><circle cx="448" cy="296" r="6" fill="#aaa"/>';
- }else{
-  const top=st===2?140:(st===3?60:12),x0=st===4?190:210,x1=st===4?540:520;
-  g+='<rect x="'+x0+'" y="'+top+'" width="'+(x1-x0)+'" height="'+(300-top)+'" fill="'+(st===4?'#d9d4ce':'#f0d9b5')+'" stroke="#8a6a3a" stroke-width="2"/>';
-  g+='<rect x="'+(x0-6)+'" y="'+(top-14)+'" width="'+(x1-x0+12)+'" height="16" fill="#8b3a2b"/>';
-  if(st>=3){
-   const rows=st===4?4:1,cols=st===4?5:3;
-   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-    const wx=x0+22+c*((x1-x0-44)/cols),wy=top+14+r*(st===4?42:0),ww=(x1-x0-44)/cols-14;
-    g+='<rect x="'+wx+'" y="'+wy+'" width="'+ww+'" height="'+(st===4?30:46)+'" rx="3" fill="#bfe3ff" stroke="#6a8aa8"/>';
-   }
-  }
-  const sy=st===2?150:(st===3?160:165);
-  g+='<rect x="'+(x0+34)+'" y="'+sy+'" width="'+(x1-x0-68)+'" height="40" rx="4" fill="#c9302c" stroke="#7a1d1a" stroke-width="2"/>';
-  g+='<text x="'+((x0+x1)/2)+'" y="'+(sy+29)+'" font-size="26" font-weight="700" text-anchor="middle" fill="#fff">'+(st===4?'雞排大亨 總部':'雞排大亨')+'</text>';
-  g+='<rect x="'+(x0+40)+'" y="228" width="64" height="72" fill="#7a4a21" stroke="#4a2a10"/><circle cx="'+(x0+94)+'" cy="266" r="3" fill="#e0a81c"/>';
-  g+='<rect x="'+(x0+124)+'" y="222" width="'+(x1-x0-164)+'" height="58" rx="3" fill="#bfe3ff" stroke="#6a8aa8"/>';
-  g+='<rect x="'+(x0+116)+'" y="279" width="'+(x1-x0-148)+'" height="8" rx="2" fill="#9c6b3f" stroke="#6b4524"/>';
-  for(let i=0;i<6;i++){const ax=x0+120+i*((x1-x0-150)/6);g+='<polygon points="'+ax+',222 '+(ax+(x1-x0-150)/6)+',222 '+(ax+(x1-x0-150)/6-4)+',204 '+(ax+4)+',204" fill="'+(i%2?'#fff':'#c9302c')+'"/>'}
-  if(st===4)g+='<rect x="'+(x1-30)+'" y="-20" width="4" height="40" fill="#555"/><polygon points="'+(x1-26)+',-18 '+(x1+6)+',-8 '+(x1-26)+',2" fill="#c9302c"/>';
- }
- return g;
+ const G=hgeo(st),[fx,fy,txt,fs,col]=G.g.sg;
+ return '<image href="images/house/h'+st+'.webp" x="'+G.x0.toFixed(1)+'" y="'+G.top+'" width="'+G.w.toFixed(1)+'" height="'+G.g.h+'"/>'+
+  '<text x="'+G.X(fx).toFixed(1)+'" y="'+(G.Y(fy)+fs*.36).toFixed(1)+'" font-size="'+fs+'" font-weight="700" text-anchor="middle" fill="'+col+'">'+txt+'</text>';
 }
 /* 角色圖：images/char/m.webp、f.webp（由 characters/make_chars.py 產生，原圖 175x480、207x480） */
 const CHAR={m:{w:73,h:200,name:'男生'},f:{w:86,h:200,name:'女生'}};
@@ -806,7 +787,7 @@ function outfitIcons(){
  let s='';
  // 穿戴中的外觀：以小圖示列在畫面左側，不疊在角色身上（畫在裝飾之上，不會被櫻花樹蓋住）
  SLOTS.map(([k])=>OUTFIT.find(o=>o.id===S.worn[k])).filter(Boolean).forEach((o,i)=>{const y=124+i*40;
-  s+='<circle cx="34" cy="'+y+'" r="17" fill="#fff" fill-opacity=".85" stroke="#e0a81c" stroke-width="2"/><text x="34" y="'+(y+7)+'" font-size="20" text-anchor="middle" '+EMO+'>'+o.e+'</text>'});
+  s+='<circle cx="34" cy="'+y+'" r="17" fill="#fff" fill-opacity=".85" stroke="#e0a81c" stroke-width="2"/>'+(o.img?'<image href="'+o.img+'" x="21" y="'+(y-13)+'" width="26" height="26" preserveAspectRatio="xMidYMid meet"/>':'<text x="34" y="'+(y+7)+'" font-size="20" text-anchor="middle" '+EMO+'>'+o.e+'</text>')});
  return s;
 }
 /* 裝飾擺放：依房子階段給每件 x（中心）、y（底部）、h（高度）、z（-1 房子後面、0 角色後面、1 角色前面）、f（左右翻轉）。
@@ -816,30 +797,30 @@ function decorLayout(st){
  P.d14={x:102,y:301,h:200,z:-1};                       // 鳥居：角色身後的背景
  P.d9={x:612,y:303,h:124,z:0};                        // 櫻花樹：右側人行道
  P.d13={x:68,y:313,h:80,z:1,pet:1};                   // 舞獅：角色的跟班，在角色左邊蹦跳
- if(st===0){                                          // 攤車：桌面 y=240（x 300～460），傘柱 x=380
-  P.d1={x:300,y:212,h:42,z:1};                        // 掛在傘緣
-  P.d7={x:409,y:226,h:44,z:1,f:1};                    // 夾在傘柱上
-  P.d11={x:318,y:241,h:26,z:1};P.d8={x:440,y:241,h:32,z:1};
+ if(st===0){                                          // 小攤：陽傘左緣 (313,184)，桌面 y=240（x 328～438，左邊放紙巾、右邊是炸鍋）
+  P.d1={x:317,y:228,h:40,z:1};                        // 掛在傘緣
+  P.d7={x:466,y:226,h:38,z:1,f:1};                    // 掛在陽傘右緣外側
+  P.d11={x:334,y:241,h:22,z:1};P.d8={x:462,y:306,h:32,z:1};
   P.d2={x:226,y:306,h:24,z:1};
   P.d4=own('d2')?{x:226,y:285,h:20,z:1}:{x:226,y:306,h:20,z:1}; // 有板凳就放板凳上
   P.d6={x:279,y:304,h:110,z:0};
-  P.d3={x:480,y:305,h:36,z:1};P.d5={x:507,y:306,h:26,z:1};P.d12={x:552,y:304,h:84,z:0};
- }else if(st===1){                                    // 餐車：出餐台 y=257（x 285～475），車身右側 x=490
-  P.d1={x:296,y:228,h:40,z:1};                        // 掛在遮雨棚下
-  P.d7={x:518,y:236,h:46,z:1,f:1};                    // 掛在車身右側
-  P.d11={x:301,y:258,h:24,z:1};P.d8={x:329,y:258,h:30,z:1};P.d4={x:456,y:258,h:22,z:1};
-  P.d2={x:404,y:308,h:24,z:1};                        // 板凳在餐車前
-  P.d6={x:244,y:304,h:116,z:0};
-  P.d3={x:512,y:305,h:36,z:1};P.d5={x:540,y:306,h:26,z:1};P.d12={x:572,y:304,h:84,z:0};
- }else{                                               // 店面以上：門 x0+40～104，窗戶與櫃台 x0+124～x1-40，櫃台面 y=280
-  const x0=st===4?190:210,x1=st===4?540:520;
-  P.d1={x:x0+20,y:240,h:44,z:1};                      // 門左邊的燈籠
-  P.d3={x:x0+20,y:305,h:40,z:1};                      // 門左邊的盆栽
-  P.d12={x:x0+136,y:302,h:70,z:0};                    // 許願竹靠在窗戶左邊，不擋門
-  P.d8={x:x1-135,y:281,h:36,z:1};P.d11={x:x1-95,y:281,h:30,z:1};P.d4={x:x1-60,y:281,h:24,z:1};
-  P.d2={x:x1-120,y:308,h:24,z:1};P.d5={x:x1-84,y:308,h:24,z:1};
-  P.d6={x:x1-18,y:304,h:116,z:0};
-  P.d7={x:x1+28,y:st===2?190:150,h:48,z:1,f:1};       // 從右牆伸出來
+  P.d3={x:492,y:305,h:36,z:1};P.d5={x:521,y:306,h:26,z:1};P.d12={x:562,y:304,h:84,z:0};
+ }else if(st===1){                                    // 餐車：遮雨棚下緣 y≈202，出餐台 y=249（x 304～433），車身右側 x≈467
+  P.d1={x:300,y:244,h:38,z:1};                        // 掛在遮雨棚下
+  P.d7={x:494,y:236,h:44,z:1,f:1};                    // 掛在車身右側
+  P.d11={x:314,y:250,h:22,z:1};P.d8={x:337,y:250,h:28,z:1};P.d4={x:420,y:250,h:20,z:1};
+  P.d2={x:380,y:309,h:22,z:1};                        // 板凳在餐車前、兩個輪子中間
+  P.d6={x:252,y:304,h:116,z:0};
+  P.d3={x:505,y:305,h:36,z:1};P.d5={x:535,y:306,h:26,z:1};P.d12={x:570,y:304,h:84,z:0};
+ }else{                                               // 店面以上：位置照 HG 的門、櫃台、遮雨棚算
+  const G=hgeo(st),g=G.g,xl=G.x0,xr=G.x0+G.w,dr=G.X(g.door[1]),c0=G.X(g.ctr[0]),c1=G.X(g.ctr[1]),cy=G.Y(g.ctr[2]);
+  P.d1={x:(dr+c0)/2,y:G.Y(g.awn)+38,h:34,z:1};        // 門和窗戶中間、掛在遮雨棚下
+  P.d3={x:xl-16,y:305,h:40,z:1};                      // 房子左邊的盆栽
+  P.d8={x:c1-78,y:cy+1,h:34,z:1};P.d11={x:c1-46,y:cy+1,h:28,z:1};P.d4={x:c1-16,y:cy+1,h:22,z:1};
+  P.d2={x:c1-62,y:309,h:24,z:1};P.d5={x:c1-24,y:309,h:24,z:1};
+  P.d6={x:xr+8,y:304,h:116,z:0};
+  P.d12={x:xr+50,y:302,h:70,z:0};
+  P.d7={x:xr+26,y:G.top+G.g.h*.3,h:44,z:1,f:1};      // 從右牆伸出來
  }
  return P;
 }
@@ -883,7 +864,7 @@ const mk=(it,parent)=>{
 };
 const H={};
 (function(){
- const r=el('div','irow','<span class="ic">🏠</span><div class="tx"><b></b><small></small></div><div class="act"></div>');
+ const r=el('div','irow','<span class="ic"><img alt=""></span><div class="tx"><b></b><small></small></div><div class="act"></div>');
  const btn=el('button','btn pri','');r.querySelector('.act').appendChild(btn);$('h-house').appendChild(r);
  H.house={row:r,btn};
  const cr=el('div','irow','<span class="ic"></span><div class="tx"><b></b><small></small></div><div class="act"></div>');
@@ -923,6 +904,7 @@ function updHome(){
   H.char.btn.textContent=F('swapTo',T(g==='f'?'male':'female'))}
  $('hbonus').innerHTML=F('hBonus',pctf(hm()),pctf(bHouse()),pctf(bDecor()),pctf(bOutfit()),pctf(bColl()));
  const cur=HOUSE[S.home],nx=HOUSE[S.home+1];
+ H.house.row.querySelector('img').src='images/house/h'+S.home+'.webp';
  H.house.row.querySelector('b').textContent=F('curV',tz(cur.name))+(cur.bonus?' (+'+pctf(cur.bonus)+')':'');
  H.house.row.querySelector('small').textContent=nx?F('houseNext',tz(nx.name),pctf(nx.bonus)):T('houseMax');
  H.house.btn.style.display=nx?'':'none';
@@ -940,7 +922,7 @@ function updHome(){
  });
  FLAV.forEach(f=>{
   const c=el('div','card','<div class="big"></div><b></b><small></small><div class="how"></div>');
-  c.querySelector('.big').textContent=f.e;
+  c.querySelector('.big').innerHTML=icoH(f);
   f.card=c;$('c-flav').appendChild(c);
  });
 })();
@@ -1145,7 +1127,7 @@ function showOpen(){
  let h='<h2>'+T('mk'+sel)+'</h2><p>'+T('oIntro')+'</p>';
  if(lastRes){const r=lastRes;h+='<div class="res"><div class="stars">'+stars(r.stars)+'</div>'+T('mk'+r.mk)+'　'+T('sales')+' <b>'+fmt(r.earn)+'</b> '+T('yuan')+'<br>'+F('res1',r.served,r.lost)+(MK[r.mk].thief?'<br>'+F('res2',r.stolen,r.repelled):'')+r.got.map(n=>'<br><b>'+F('got',n)+'</b>').join('')+'</div>'}
  h+='<div class="mks">'+MK.map((x,i)=>{const op=mkOpen(i);return '<button class="btn'+(i===sel?' on':'')+(op?'':' lock')+'" data-m="'+i+'"><b>'+(op?'':'🔒')+T('mk'+i)+'</b><span class="st">'+(op?stars(S.mk.best[i]):F('need',x.need,S.foods.length).replace(/（.*|\(.*/,''))+'</span></button>'}).join('')+'</div>';
- const rw=MK_RW.filter(r=>r[0]===sel).map(([,s,id])=>{const it=ALL.find(x=>x.id===id),g=owns(it);return '<span class="'+(g?'ok':'')+'">'+'★'.repeat(s)+' '+it.e+' '+iName(it)+(g?' ✓':'')+'</span>'}).join('');
+ const rw=MK_RW.filter(r=>r[0]===sel).map(([,s,id])=>{const it=ALL.find(x=>x.id===id),g=owns(it);return '<span class="'+(g?'ok':'')+'">'+'★'.repeat(s)+' '+(it.img?'':it.e+' ')+iName(it)+(g?' ✓':'')+'</span>'}).join('');
  h+='<div class="mkinfo">'+T('mkd'+sel)+'　<b>'+F('pay',m.pay)+'</b>'+(rw?'<div class="rw">'+T('rewards')+'：'+rw+'</div>':'')+'</div>';
  const nx=MK.findIndex((x,i)=>!mkOpen(i));
  if(nx>=0)h+='<p style="font-size:12.5px">'+T('mk'+nx)+'：'+F('need',MK[nx].need,S.foods.length)+'<br>'+T('needHow')+'</p>';
@@ -1178,7 +1160,7 @@ function endRound(){
  const tot=r.served+r.lost,ratio=tot?r.served/tot:0;
  const stars=1+(ratio>=.6?1:0)+(ratio>=.85&&r.stolen<=1?1:0);
  S.mk.best[r.mk]=Math.max(S.mk.best[r.mk]||0,stars);
- const got=[];MK_RW.forEach(([m,s,id])=>{if(m===r.mk&&s<=stars){const it=ALL.find(x=>x.id===id);if(!owns(it)){give(it);got.push(it.e+' '+iName(it))}}});
+ const got=[];MK_RW.forEach(([m,s,id])=>{if(m===r.mk&&s<=stars){const it=ALL.find(x=>x.id===id);if(!owns(it)){give(it);got.push((it.img?'':it.e+' ')+iName(it))}}});
  lastRes={mk:r.mk,earn:r.earn,served:r.served,lost:r.lost,stolen:r.stolen,repelled:r.repelled,stars,got};
  got.forEach(n=>say(F('got',n)));
  S.rounds=(S.rounds||0)+1;S.bestR=Math.max(S.bestR||0,r.earn);
@@ -1376,7 +1358,7 @@ function pickMenu(k){menuOpen(false);
  show(k);
 }
 function show(k){
- const prev=active;active=k;if(prev!==k){AU.sfx('tab');setBg(k==='farm'?'home':k);AU.tab(k)}
+ const prev=active;active=k;if(prev!==k){AU.sfx('tab');setBg(k);AU.tab(k)}
  for(const[n,sec] of Object.entries(TABS)){$(sec).hidden=n!==k;OPT[n].classList.toggle('on',n===k)}
  window.scrollTo(0,0);draw();
  if(k==='fry')tip('fry');if(k==='home')tip('home');if(k==='farm')tip('farm');
