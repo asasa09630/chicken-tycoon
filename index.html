@@ -30,7 +30,7 @@ button{font:inherit}
 header{position:sticky;top:0;z-index:10;min-height:var(--hh);background:var(--paper);border-bottom:4px solid var(--red);padding:8px 14px;display:flex;align-items:center;gap:14px;padding-top:max(8px,env(safe-area-inset-top,0px));box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .coin{display:flex;align-items:center;gap:10px;padding:5px 18px 5px 6px;border-radius:999px;background:var(--acc);color:#fff;font-size:28px;line-height:1;box-shadow:0 3px 0 rgba(0,0,0,.25);white-space:nowrap}
 .coin i{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c4,#f6c22b 45%,#c98a06);display:grid;place-items:center;font-style:normal;font-size:18px;color:#7a4c00;flex:none}
-.stats{color:var(--mute);font-size:13.5px;line-height:1.5;min-width:0}
+.stats{color:var(--mute);font-size:13.5px;line-height:1.5;min-width:0;display:flex;flex-wrap:wrap;column-gap:12px}
 .stats b{color:var(--red);font-weight:400}
 .hsp{flex:1}
 .where{font-size:16px;background:var(--paper2);border-radius:999px;padding:6px 18px;white-space:nowrap;color:var(--acc)}
@@ -45,6 +45,7 @@ header{position:sticky;top:0;z-index:10;min-height:var(--hh);background:var(--pa
 .opt:hover{border-color:var(--gold)}
 .opt span{overflow:hidden;text-overflow:ellipsis}
 .opt img{width:34px;height:34px;object-fit:contain;flex:none}
+@media(hover:none) and (pointer:coarse){.opt kbd,#settings [data-i="keys"],#settings .keys{display:none}}
 .opt kbd{margin-left:auto;font:inherit;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px}
 .opt.on{border-color:var(--red);background:var(--paper2)}
 /* ---- 提示（Tip 與訊息） ---- */
@@ -163,18 +164,20 @@ main{max-width:100%;padding:12px 12px 40px}
 .fb.ready{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,169,59,.55);animation:blink .5s steps(2) infinite}
 .ritem .fe{display:block;font-family:var(--emo);font-size:calc(var(--rs) * .62);line-height:var(--rs);pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
 .mks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
-.mks .btn{white-space:normal;line-height:1.3;padding:6px 4px;border-radius:12px;font-size:12.5px;min-width:0}
+.mks .btn{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;hyphens:auto;line-height:1.3;padding:6px 4px;border-radius:12px;font-size:12.5px;min-width:0}
 .mks .btn b{display:block;font-weight:400;font-size:13.5px}
 .mks .btn .st{color:var(--gold);letter-spacing:1px}
 .mks .btn.lock{opacity:.55}
 .mkinfo{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.7;text-align:left}
 .mkinfo .rw{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute)}
 .mkinfo .rw .ok{color:#2f8a4a}
-@media(max-width:620px){.mks{grid-template-columns:repeat(3,1fr)}.fbar{gap:5px}.fbar .fb{width:50px;height:50px}.fbar .fb em{font-size:18px}.fbar .fb .nm{font-size:9px}.stall.food{grid-template-rows:34% 14px 1fr}.cust .bub .fn{display:none}}
+@media(max-width:620px){.mks{grid-template-columns:repeat(3,1fr)}.mks .btn b{font-size:12.5px}.mks .btn{font-size:11px}.fbar{gap:5px}.fbar .fb{width:50px;height:50px}.fbar .fb em{font-size:18px}.fbar .fb .nm{font-size:9px}.stall.food{grid-template-rows:34% 14px 1fr}.cust .bub .fn{display:none}}
 .pot{--sz:clamp(62px,11vmin,118px);position:relative;min-height:0;border-radius:28px;border:10px solid #2e3238;box-shadow:inset 0 8px 20px rgba(0,0,0,.45);background:radial-gradient(circle at 30% 25%,#f7c75a,#d9901f 60%,#b8680f);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px 10px;padding:10px;overflow:hidden}
 .pot::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,240,190,.55) 0 3px,transparent 4px) 0 0/48px 48px,radial-gradient(circle,rgba(255,240,190,.4) 0 2px,transparent 3px) 20px 26px/38px 38px;animation:bub 6s linear infinite}
 @keyframes bub{to{background-position:0 -54px,24px -14px}}
 .pot .cut{position:relative;left:auto;top:auto}
+.pot{container-type:inline-size}
+.pot .cut{--sz:min(clamp(62px,11vmin,118px),calc(50cqw - 10px))}
 .tools{display:grid;grid-template-columns:repeat(2,auto);gap:8px;align-content:center;justify-content:center}
 .tool{width:clamp(60px,9vmin,82px);padding:6px 4px;border-radius:14px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);cursor:pointer;display:grid;justify-items:center;gap:2px;font-size:28px;line-height:1.1;touch-action:manipulation}
 .tool em{font-style:normal;font-family:var(--emo)}
@@ -217,6 +220,9 @@ main{max-width:100%;padding:12px 12px 40px}
 @keyframes pethop{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-7px) rotate(-5deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-7px) rotate(5deg)}}
 @media(prefers-reduced-motion:reduce){.scene .pet-walk,.scene .pet{animation:none}}
 /* ---- 背景 ---- */
+#rot{display:none;position:fixed;inset:0;z-index:50;background:rgba(10,14,26,.92);color:#fbf5e9;align-items:center;justify-content:center;text-align:center;font-size:20px;padding:20px}
+#rot span{font-size:56px;font-family:var(--emo)}
+@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){body.playing #rot{display:flex}}
 #bg{position:fixed;inset:0;z-index:-1;background:#101a2b}
 #bg i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .9s}
 #bg i.on{opacity:1}
@@ -302,7 +308,7 @@ dialog#gsel p{margin:0 0 12px;color:var(--mute);font-size:14px}
 <div id="bg" aria-hidden="true"><i></i><i></i></div>
 <header id="hd">
 <div class="coin"><i>元</i><span id="money">0</span></div>
-<div class="stats"><span data-i="sFry"></span> <b id="cps">0</b> <span data-i="yuan"></span>　<span data-i="sStaff"></span> <b id="pps">0</b> <span data-i="perSec"></span><br><span data-i="sPer"></span> <b id="cpc">8</b> <span data-i="yuan"></span></div>
+<div class="stats"><span class="sg"><span data-i="sFry"></span> <b id="cps">0</b> <span data-i="yuan"></span></span><span class="sg"><span data-i="sStaff"></span> <b id="pps">0</b> <span data-i="perSec"></span></span><span class="sg"><span data-i="sPer"></span> <b id="cpc">8</b> <span data-i="yuan"></span></span></div>
 <div class="hsp"></div>
 <div class="where" id="where"></div>
 <button id="menubtn" class="btn pri" aria-expanded="false" aria-controls="menu">☰</button>
@@ -333,6 +339,7 @@ dialog#gsel p{margin:0 0 12px;color:var(--mute);font-size:14px}
 <section class="sec wa tab" id="t-quest" hidden><h2 data-i="qCiH"></h2><span class="sub" id="cinote"></span><div class="ci" id="ci"></div><div id="cibtn" style="text-align:center"></div><p class="bonusline" id="cims"></p><h2 data-i="qQH"></h2><span class="sub" data-i="qQS"></span><div class="list" id="q-list"></div></section>
 <section class="sec wa tab" id="t-ach" hidden><h2 data-i="achH"></h2><span class="sub" data-i="achS"></span><div class="list" id="ach"></div></section>
 </main>
+<div id="rot"><div><span>📱</span><p data-i="rotate"></p></div></div>
 <dialog id="settings" class="wa" aria-labelledby="seth"><h2 id="seth" data-i="settings"></h2>
 <div class="srow"><label><span data-i="music"></span><input id="vm" type="range" min="0" max="100"></label><label><span data-i="sfx"></span><input id="vs" type="range" min="0" max="100"></label></div>
 <div class="sbtns"><button class="btn" id="vmute"></button><button class="btn" id="vvo"></button></div>
@@ -604,9 +611,9 @@ Object.assign(LANG.en,{"needH":"Upgrade your stall to \"{0}\"","needHowH":"Upgra
 Object.assign(LANG.zh,{"helpH":"幫手","helpS":"聘請後會在農田幫忙，也會到家園玩","hN0":"Neko Maki（澆水）","hN1":"Neko Maki（種田）","hD0":"每天自動幫你澆水","hD1":"作物熟了自動收成並賣掉，再種同一種；空地也會種下你選好的作物。關掉遊戲時也會做","hCredit":"角色繪製：elfindill","hire":"聘請 {0} 元","hired":"已聘請","hsWatered":"今天澆過水了！","hsIdle":"先種點東西吧～","hsAuto":"田交給我！","autoWater":"Neko Maki 幫你澆好水了（{0} 塊田）","autoHarv":"Neko Maki 幫你收成了 {0} 個作物，賣了 {1} 元"});
 Object.assign(LANG.ja,{"helpH":"お手伝い","helpS":"雇うと畑を手伝ってくれて、マイ屋台にも遊びに来ます","hN0":"Neko Maki（水やり）","hN1":"Neko Maki（畑仕事）","hD0":"毎日自動で水やりしてくれます","hD1":"育った作物を自動で収穫して売り、同じ作物を植え直します。空いている畑には選んだ作物を植えます。ゲームを閉じている間も働きます","hCredit":"キャラクターイラスト：elfindill","hire":"雇う {0} 元","hired":"雇用中","hsWatered":"今日の水やり完了！","hsIdle":"何か植えてね～","hsAuto":"畑はまかせて！","autoWater":"Neko Maki が水やりしてくれました（{0}面）","autoHarv":"Neko Maki が作物を{0}個収穫、{1} 元で売れました"});
 Object.assign(LANG.en,{"helpH":"Helpers","helpS":"Once hired, they help on the farm and hang out in My Stall","hN0":"Neko Maki (Watering)","hN1":"Neko Maki (Farming)","hD0":"Waters your crops automatically every day","hD1":"Harvests and sells ripe crops, then replants the same crop. Also plants your selected seed in empty plots. Works while the game is closed too","hCredit":"Character art: elfindill","hire":"Hire: {0} coins","hired":"Hired","hsWatered":"Watered today!","hsIdle":"Plant something!","hsAuto":"Leave the farm to me!","autoWater":"Neko Maki watered {0} plots for you","autoHarv":"Neko Maki harvested {0} crops and sold them for {1} coins"});
-Object.assign(LANG.zh,{"voOn":"客人語音：開","voOff":"客人語音：關","tag3":"焦了","tTrash":"丟掉","trashed":"丟掉了","burntNo":"焦掉的不能賣，丟進垃圾桶吧","tip_burnt":"雞排在炸鍋放太久會焦掉。焦的會留在炸鍋佔位子，點它就會丟掉（或點「丟掉」）。升級火力只會加快炸熟，不會更快焦。"});
-Object.assign(LANG.ja,{"voOn":"お客さんの声：オン","voOff":"お客さんの声：オフ","tag3":"焦げた","tTrash":"捨てる","trashed":"捨てました","burntNo":"焦げたものは売れません。ゴミ箱へ","tip_burnt":"ジーパイを揚げすぎると焦げます。焦げたものはフライヤーに残って場所をふさぐので、タップして捨てましょう（「捨てる」でもOK）。火力を上げても揚がるのが速くなるだけで、焦げやすくはなりません。"});
-Object.assign(LANG.en,{"voOn":"Voices: On","voOff":"Voices: Off","tag3":"Burnt","tTrash":"Toss","trashed":"Tossed","burntNo":"Burnt food can't be sold. Toss it","tip_burnt":"Cutlets left in the fryer too long burn. Burnt ones stay in the fryer and take up space: tap one to toss it (or tap \"Toss\"). Upgrading Heat only makes cooking faster, not burning."});
+Object.assign(LANG.zh,{"voOn":"客人語音：開","rotate":"營業中請把手機轉成直的，轉回來就會繼續","voOff":"客人語音：關","tag3":"焦了","tTrash":"丟掉","trashed":"丟掉了","burntNo":"焦掉的不能賣，丟進垃圾桶吧","tip_burnt":"雞排在炸鍋放太久會焦掉。焦的會留在炸鍋佔位子，點它就會丟掉（或點「丟掉」）。升級火力只會加快炸熟，不會更快焦。"});
+Object.assign(LANG.ja,{"voOn":"お客さんの声：オン","rotate":"営業中はスマホを縦向きにしてください。戻すと再開します","voOff":"お客さんの声：オフ","tag3":"焦げた","tTrash":"捨てる","trashed":"捨てました","burntNo":"焦げたものは売れません。ゴミ箱へ","tip_burnt":"ジーパイを揚げすぎると焦げます。焦げたものはフライヤーに残って場所をふさぐので、タップして捨てましょう（「捨てる」でもOK）。火力を上げても揚がるのが速くなるだけで、焦げやすくはなりません。"});
+Object.assign(LANG.en,{"voOn":"Voices: On","rotate":"Please turn your phone upright while the stall is open. The round resumes when you do.","voOff":"Voices: Off","tag3":"Burnt","tTrash":"Toss","trashed":"Tossed","burntNo":"Burnt food can't be sold. Toss it","tip_burnt":"Cutlets left in the fryer too long burn. Burnt ones stay in the fryer and take up space: tap one to toss it (or tap \"Toss\"). Upgrading Heat only makes cooking faster, not burning."});
 Object.assign(LANG.zh,{"p_farm":"農田","farmH":"農田","farmS":"作物照現實時間長大，關掉遊戲也會長。收成可以賣錢，收成夠多就能解鎖新炸物。","seedT":"要種的作物","plantT":"點一下種{0}","growT":"還要 {0}","readyT":"可以收成！","hm":"{0} 小時 {1} 分","mOnly":"{0} 分","water":"今天澆水 💧","watered":"今天已經澆過水了，明天再來。","waterNone":"先種下作物再澆水。","waterRule":"每天可以澆一次水：正在長的作物剩下的時間減半，收成多 1 個。","waterDone":"澆好了！{0} 塊田長得更快了","harvest":"收成 {0} 個{1}，賣了 {2} 元","farmUnl":"解鎖新炸物：{0}！之後客人會點","addPlot":"開墾新田","cropH":"作物","cropS":"每種作物收成夠多，就會解鎖對應的炸物；解鎖後才能種下一種","cropInfo":"約 {0} 小時成熟　收成 {1}/{2} → {3}","cropLock":"先解鎖「{0}」才能種","unlocked":"已解鎖","farmHow":"農田：{0} 收成 {1} 個","tip_farm":"選好要種的作物，點空地種下。作物照現實時間長大，熟了點一下收成。每天記得來澆一次水！"});
 Object.assign(LANG.ja,{"p_farm":"畑","farmH":"畑","farmS":"作物は現実の時間で育ち、ゲームを閉じていても育ちます。収穫すると売れて、たくさん収穫すると新しい揚げ物が解放されます。","seedT":"植える作物","plantT":"タップして{0}を植える","growT":"あと {0}","readyT":"収穫できます！","hm":"{0}時間{1}分","mOnly":"{0}分","water":"今日の水やり 💧","watered":"今日は水やり済みです。また明日どうぞ。","waterNone":"先に作物を植えてから水やりしましょう。","waterRule":"水やりは1日1回。育っている作物の残り時間が半分になり、収穫が1個増えます。","waterDone":"水やり完了！{0}面の畑が早く育ちます","harvest":"{1}を{0}個収穫、{2} 元で売れました","farmUnl":"新しい揚げ物「{0}」が解放されました！お客さんが注文するようになります","addPlot":"畑を広げる","cropH":"作物","cropS":"作物ごとに決まった数を収穫すると、その揚げ物が解放されます。解放すると次の作物が植えられます","cropInfo":"約{0}時間で収穫　収穫 {1}/{2} → {3}","cropLock":"「{0}」を解放すると植えられます","unlocked":"解放済み","farmHow":"畑：{0}を{1}個収穫","tip_farm":"植える作物を選んで、空いている畑をタップ。作物は現実の時間で育ち、育ったらタップで収穫します。1日1回の水やりも忘れずに！"});
 Object.assign(LANG.en,{"p_farm":"Farm","farmH":"Farm","farmS":"Crops grow in real time, even while the game is closed. Harvests sell for coins, and enough harvests unlock new fried snacks.","seedT":"Seed","plantT":"Tap to plant {0}","growT":"{0} left","readyT":"Ready!","hm":"{0}h {1}m","mOnly":"{0}m","water":"Water Today 💧","watered":"Already watered today. Come back tomorrow. ","waterNone":"Plant something before watering. ","waterRule":"Water once a day: growing crops need half the remaining time and yield 1 extra.","waterDone":"Watered! {0} plots will grow faster","harvest":"Harvested {0} {1}, sold for {2} coins","farmUnl":"New fried snack unlocked: {0}! Customers will start ordering it","addPlot":"New Plot","cropH":"Crops","cropS":"Harvest enough of a crop to unlock its fried snack. Unlocking it lets you plant the next crop","cropInfo":"Ready in about {0}h   Harvested {1}/{2} → {3}","cropLock":"Unlock {0} first","unlocked":"Unlocked","farmHow":"Farm: harvest {1} {0}","tip_farm":"Pick a seed and tap an empty plot to plant it. Crops grow in real time; tap to harvest when ready. Remember to water once a day!"});
@@ -1162,7 +1169,7 @@ function startRound(){
  if(R)clearRound();
  R={on:true,t:0,d,mk:mi,earn:0,served:0,lost:0,stolen:0,repelled:0,custs:Array(CSLOTS).fill(null),rack:[],pot:[],sel:-1,
   nextC:1.2,potNext:0,nextT:d.thief?rnd(...d.thief.ev)*.6:1e9,hand:null,fry:[],menu:ownedFoods().sort(()=>Math.random()-.5).slice(0,6)};
- streak=0;$('openp').hidden=true;$('t-fry').classList.toggle('food',!!d.food);
+ streak=0;$('openp').hidden=true;document.body.classList.add('playing');$('t-fry').classList.toggle('food',!!d.food);
  $('tpep').hidden=$('tchi').hidden=!d.sp;$('tknife').hidden=!d.cut;
  renderRack();renderFbar();AU.sfx('checkin');tip('fry');if(d.food)tip('food');draw();
 }
@@ -1173,7 +1180,7 @@ function clearRound(){
  R.rack=[];R.fry=[];renderRack();renderFbar();
 }
 function endRound(){
- const r=R;r.on=false;
+ const r=R;r.on=false;document.body.classList.remove('playing');
  r.custs.forEach(c=>{if(c)leave(c,true,true)});
  if(r.hand){r.hand.el.remove();if(r.hand.w)r.hand.w.remove();r.hand=null}
  const tot=r.served+r.lost,ratio=tot?r.served/tot:0;
@@ -1359,9 +1366,10 @@ function rStep(dt){
  if(d.thief){if(R.hand)thiefStep(dt);else if(R.t>=R.nextT&&R.t<RDUR-4){if(R.rack.length)thiefSpawn();else R.nextT=R.t+1.5}}
  if(R.t>=RDUR)endRound();
 }
-let rLast=performance.now();
+let rLast=performance.now();const ROT=matchMedia('(orientation:landscape) and (max-height:500px) and (pointer:coarse)');
 function rLoop(now){const dt=Math.min(.1,Math.max(0,(now-rLast)/1000));rLast=now;
- if(R&&R.on&&gameOn&&active==='fry'&&!document.hidden)rStep(dt);
+ const pl=!!(R&&R.on&&gameOn&&active==='fry');document.body.classList.toggle('playing',pl);
+ if(pl&&!document.hidden&&!ROT.matches)rStep(dt);
  requestAnimationFrame(rLoop)}
 requestAnimationFrame(rLoop);
 renderRack();showOpen();
@@ -1426,7 +1434,7 @@ setInterval(()=>{
 },100);
 setInterval(save,5000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-function wipe(){farmSig='';try{localStorage.removeItem(KEY)}catch(e){}S=NEW();streak=0;sceneSig='';if(R){clearRound();R=null}lastRes=null;showOpen();awayMsg='';draw()}
+function wipe(){farmSig='';try{localStorage.removeItem(KEY)}catch(e){}S=NEW();streak=0;sceneSig='';if(R){clearRound();R=null}document.body.classList.remove('playing');lastRes=null;showOpen();awayMsg='';draw()}
 $('reset').onclick=async()=>{if(await ask(T('cfmReset'))){$('settings').close();wipe();started=true;save();show('fry');if(!$('gsel').open)$('gsel').showModal()}};
 /* ---------- 開始畫面 ---------- */
 function enterGame(){
